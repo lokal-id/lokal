@@ -1,6 +1,6 @@
 {
   "name": "@lokal-id/core",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "description": "Indonesian data primitives for apps and AI agents: NIK, NPWP, phone numbers, Rupiah, terbilang, wilayah Kemendagri, and Samaran PII masking.",
   "type": "module",
   "exports": {
