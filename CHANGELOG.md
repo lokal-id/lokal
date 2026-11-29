@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-11-29
+
 ### Fixed
 
 - Show `Rp0` instead of `-Rp0` from `formatRupiahShort` / `format_rupiah_short` when a small negative amount rounds to zero, matching `formatRupiah`.
@@ -492,7 +494,8 @@ First public release.
 - Claude Code plugin and marketplace manifests.
 - End-to-end evaluation against real Claude Code sessions (`npm run eval`).
 
-[Unreleased]: https://github.com/lokal-id/lokal/compare/v0.18.2...HEAD
+[Unreleased]: https://github.com/lokal-id/lokal/compare/v0.18.3...HEAD
+[0.18.3]: https://github.com/lokal-id/lokal/compare/v0.18.2...v0.18.3
 [0.18.2]: https://github.com/lokal-id/lokal/compare/v0.18.1...v0.18.2
 [0.18.1]: https://github.com/lokal-id/lokal/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/lokal-id/lokal/compare/v0.17.0...v0.18.0
