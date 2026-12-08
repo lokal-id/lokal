@@ -93,7 +93,5 @@ quote-style = "single"
 [tool.uv]
 # Packages must be two weeks old before they are locked, so a compromised release has time to be caught.
 exclude-newer = "2 weeks"
-# filelock below 4.2.1 has local-user lock-file attacks (GHSA-v4x8-3wr5-3wq8 and others); 4.2.1 needs Python 3.11, as
-# the NER extras that bring it in do. It was a few hours short of two weeks old when it was locked.
-exclude-newer-package = { filelock = "2026-10-17T17:00:00Z" }
-constraint-dependencies = ["filelock>=4.2.1; python_version >= '3.11'"]
+# The optional NER dependencies require filelock's local lock fixes (GHSA-jcf5-mpj4-xfg8 and related advisories).
+constraint-dependencies = ["filelock>=4.3.0; python_version >= '3.11'"]
