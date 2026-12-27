@@ -46,9 +46,18 @@ jobs:
       - name: Release versions agree
         if: matrix.os == 'ubuntu-latest'
         run: node scripts/check-release.mjs
-      - name: The browser extension builds
+      - name: The browser extension works in Microsoft Edge
+        if: matrix.os == 'windows-latest'
+        timeout-minutes: 3
+        run: npm run test:extension
+      - name: Set up the minimum declared Node major for the built package
         if: matrix.os == 'ubuntu-latest'
-        run: node scripts/build-extension.mjs
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 20
+      - name: The built MCP server works on Node 20
+        if: matrix.os == 'ubuntu-latest'
+        run: node scripts/smoke-mcp.mjs
 
   python:
     name: Python ${{ matrix.python }} (${{ matrix.os }})

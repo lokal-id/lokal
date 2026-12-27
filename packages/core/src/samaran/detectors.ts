@@ -1,6 +1,6 @@
 import { parseNik } from '../nik.ts';
 import { parsePhone } from '../phone.ts';
-import { fieldType, isGenericNameKey, isKnownNamePart, isPlausibleValue } from './fields.ts';
+import { fieldType, isGenericNameKey, isKnownNamePart, isPlausibleValue, transcriptRolePrefixes } from './fields.ts';
 import {
   AMBIGUOUS_GIVEN_NAMES,
   BALINESE_NAMES,
@@ -1830,6 +1830,7 @@ const MAX_VALUE = 1000;
 
 function detectLabeledFields(text: string): PiiMatch[] {
   const out: PiiMatch[] = [];
+  const roles = transcriptRolePrefixes(text);
   let lineStart = 0;
   let lineEnd = text.indexOf('\n');
   if (lineEnd === -1) lineEnd = text.length;
@@ -1841,6 +1842,11 @@ function detectLabeledFields(text: string): PiiMatch[] {
       lineStart = lineEnd + 1;
       lineEnd = text.indexOf('\n', lineStart);
       if (lineEnd === -1) lineEnd = text.length;
+    }
+    if (m[0].trim() === ':' && roles.get(lineStart) === m.index + m[0].indexOf(':')) {
+      const reply = text.slice(m.index + m[0].length, Math.min(lineEnd, m.index + m[0].length + 81)).trim();
+      const bareName = /^(\p{L}{2,})(?:[ \t]+[\p{L}'?-]{2,}){1,2}$/u.exec(reply);
+      if (!bareName || !isKnownNamePart(bareName[1]!)) continue;
     }
     const label = labelBefore(text, lineStart, m.index);
     if (!label) continue;

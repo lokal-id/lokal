@@ -147,9 +147,14 @@ test('shell: git, arsip, glob di folder, pembungkus, pola BRE, dan perintah yang
     // A committed export, deleted from the working tree: only git still holds it.
     mkdirSync(path.join(dir, 'lama'));
     writeFileSync(path.join(dir, 'lama', 'nasabah.csv'), CSV);
-    run('git', ['init', '-q']);
-    run('git', ['add', 'lama/nasabah.csv']);
-    run('git', ['-c', 'user.name=uji', '-c', 'user.email=uji@contoh.test', 'commit', '-qm', 'ekspor']);
+    for (const args of [
+      ['init', '-q'],
+      ['add', 'lama/nasabah.csv'],
+      ['-c', 'commit.gpgsign=false', '-c', 'user.name=uji', '-c', 'user.email=uji@contoh.test', 'commit', '-qm', 'ekspor'],
+    ]) {
+      const result = run('git', args);
+      assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+    }
     rmSync(path.join(dir, 'lama', 'nasabah.csv'));
     writeFileSync(path.join(dir, 'Makefile'), 'peek:\n\t@cat data/pelanggan.csv\n');
     writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ scripts: { peek: 'head -3 data/pelanggan.csv', build: 'tsc' } }));

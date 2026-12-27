@@ -87,3 +87,34 @@ test('the preload does block the network', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test('scan_pii reports when enabled NER is skipped or unavailable', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'lokal-ner-status-'));
+  const log = path.join(dir, 'network.log');
+  const env = { ...process.env, LOKAL_ROOT: dir, LOKAL_NETWORK_LOG: log, LOKAL_NER_DIR: path.join(dir, 'missing-model') } as Record<string, string>;
+  const client = new Client({ name: 'ner-status', version: '0' });
+  try {
+    writeFileSync(path.join(dir, '.samaran.json'), '{"ner": true}');
+    writeFileSync(path.join(dir, 'chat.txt'), 'Saya sudah kirim NIK 3201011508950001 tadi pagi.');
+    await client.connect(new StdioClientTransport({ command: process.execPath, args: [...PRELOAD, CLI], env }));
+    const scan = async (options: Record<string, unknown>) => {
+      const res = (await client.callTool({ name: 'scan_pii', arguments: { path: 'chat.txt', ...options } })) as {
+        isError?: boolean; content: Array<{ text: string }>;
+      };
+      assert.equal(res.isError, undefined);
+      return JSON.parse(res.content[0]!.text);
+    };
+    assert.equal((await scan({})).ner.status, 'skipped');
+    assert.equal((await scan({ min_confidence: 'medium', types: ['NIK'] })).ner.status, 'skipped');
+    assert.equal(existsSync(log), false, 'a skipped scan does not try to prepare the model');
+    const fallback = await scan({ min_confidence: 'medium' });
+    assert.equal(fallback.ner.status, 'unavailable');
+    assert.match(fallback.ner.reason, /model could not be loaded|is not installed/);
+    assert.equal(fallback.totals.NIK, 1);
+    assert.equal((await scan({})).ner.status, 'skipped');
+  } finally {
+    await client.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

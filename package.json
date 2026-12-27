@@ -30,6 +30,9 @@
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   },
+  "overrides": {
+    "hono": "^4.13.26"
+  },
   "engines": {
     "node": ">=20"
   },

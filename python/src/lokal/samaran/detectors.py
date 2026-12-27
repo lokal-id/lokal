@@ -26,7 +26,7 @@ from ._names import (
     SECOND_NAMES,
 )
 from .custom import CustomRule, RuleLike, detect_custom, to_rules
-from .fields import field_type, is_generic_name_key, is_known_name_part, is_plausible_value
+from .fields import field_type, is_generic_name_key, is_known_name_part, is_plausible_value, transcript_role_prefixes
 from .types import PII_TYPES, Confidence, PiiMatch, PiiType
 
 # The detectors run on a UTF-16 view of the text, where a character outside the BMP (an emoji) is two surrogate
@@ -2424,6 +2424,7 @@ def _detect_labeled_fields(text: str) -> list[PiiMatch]:
     "Agama: Islam", "NAMA : BUDI SANTOSO", "tgl. lahir: 15-08-1995", "nama: budi", "customer_email" = "…".
     """
     out: list[PiiMatch] = []
+    roles = transcript_role_prefixes(text)
     line_start = 0
     line_end = text.find('\n')
     if line_end == -1:
@@ -2438,6 +2439,14 @@ def _detect_labeled_fields(text: str) -> list[PiiMatch]:
             line_end = text.find('\n', line_start)
             if line_end == -1:
                 line_end = len(text)
+        if m[0].strip() == ':' and roles.get(line_start) == m.start() + m[0].index(':'):
+            reply = _js.trim(text[m.end():min(line_end, m.end() + 81)])
+            words = _LABEL_WORDS.split(reply)
+            if not (2 <= len(words) <= 3 and len(words[0]) >= 2 and words[0].isalpha()
+                    and is_known_name_part(words[0]) and all(
+                        len(word) >= 2 and all(c.isalpha() or c in "'?-" for c in word) for word in words[1:]
+                    )):
+                continue
         label = _label_before(text, line_start, m.start())
         if not label:
             continue

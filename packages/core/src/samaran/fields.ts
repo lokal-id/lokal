@@ -164,3 +164,27 @@ export function isPlausibleValue(type: PiiType, value: string, key: string): boo
   }
   return true;
 }
+
+const TRANSCRIPT_ROLE_LINE = /^[ \t]*(?:\[?\d{1,2}[:.]\d{2}(?::\d{2})?\]?[ \t]+)?(pelanggan|customer|pembeli|buyer|user|pengguna|agen|agent|admin|cs|support|assistant|asisten)[ \t]*:[ \t]*/gim;
+const CUSTOMER_ROLE = /^(?:pelanggan|customer|pembeli|buyer|user|pengguna)$/i;
+
+export function transcriptRolePrefixes(text: string): Map<number, number> {
+  const prefixes = new Map<number, number>();
+  let customer = false;
+  let agent = false;
+  let hasMessage = false;
+  for (const role of text.matchAll(TRANSCRIPT_ROLE_LINE)) {
+    if (CUSTOMER_ROLE.test(role[1]!)) customer = true;
+    else agent = true;
+    const colon = role.index + role[0].lastIndexOf(':');
+    prefixes.set(role.index, colon);
+    // Two short values can be a contact record. Require evidence of prose.
+    if (!hasMessage) {
+      const start = role.index + role[0].length;
+      const lineEnd = text.indexOf('\n', start);
+      const message = text.slice(start, lineEnd < 0 ? undefined : lineEnd);
+      hasMessage = /^[^\s]+(?:[ \t]+[^\s]+){3}/.test(message);
+    }
+  }
+  return customer && agent && hasMessage ? prefixes : new Map();
+}

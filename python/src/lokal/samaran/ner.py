@@ -31,6 +31,7 @@ models run locally. All three need Python 3.11 or later, as onnxruntime and PyTo
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any, Optional
@@ -38,7 +39,7 @@ from typing import Any, Optional
 from ..wilayah import _base
 from . import _onnx_ner
 from .detectors import _NOT_NAME, _TITLE_WORDS
-from .fields import field_type
+from .fields import field_type, transcript_role_prefixes
 from .types import PiiMatch
 
 #: The models ``NerNames(model=…)`` can load: where from (a Hugging Face id, or this repository's releases), the pinned
@@ -141,7 +142,8 @@ def _place_names() -> frozenset[str]:
     return _places
 
 
-def keep_name(value: str, score: float, min_score: float = 0.7, min_lower_score: float = LOWER_MIN_SCORE) -> bool:
+def keep_name(value: str, score: float, min_score: float = 0.7, min_lower_score: float = LOWER_MIN_SCORE,
+              person_context: bool = False) -> bool:
     """Whether a person span from the model is kept: what the filters, tuned on the dev split, let through.
 
     The model reads lower case (its tokenizer lowercases everything), so a name in chat ("sama rianto surya") gets the
@@ -150,7 +152,7 @@ def keep_name(value: str, score: float, min_score: float = 0.7, min_lower_score:
     """
     value = value.strip(' .,:;\'"()')
     words = value.split()
-    if score < min_score or not words or len(re.sub(r'[^A-Za-z]', '', value)) < 3:
+    if score < min_score or not words or sum(c.isalpha() for c in value) < 3:
         return False
     if not _cased(value) and score < min_lower_score:
         return False
@@ -170,7 +172,7 @@ def keep_name(value: str, score: float, min_score: float = 0.7, min_lower_score:
     if field_type('_'.join(low)) is not None:
         return False  # a column name
     places = _place_names()
-    return ' '.join(low) not in places
+    return person_context or ' '.join(low) not in places
 
 
 def _cased(value: str) -> bool:
@@ -200,10 +202,18 @@ def ner_chunks(text: str) -> list[tuple[int, int]]:
     The model finds names best in a short passage: in a long one it starts to miss names it finds when they stand alone.
     """
     out = []
+    roles = transcript_role_prefixes(text)
     for line in re.finditer(r'[^\n]+', text):
         if not line.group().strip():
             continue
         start, end = line.start(), line.end()
+        colon = roles.get(start)
+        if colon is not None:
+            start = colon + 1
+            while start < end and text[start] in ' \t':
+                start += 1
+        if start >= end:
+            continue
         prev = start
         for m in _SENTENCE_START.finditer(text, start, end):
             if m.start() - start > _CHUNK and prev > start:
@@ -292,6 +302,48 @@ def download_model(folder: Optional[str] = None) -> str:
     return str(_onnx_ner.download_model(Path(folder) if folder else None))
 
 
+_PERSON_CUE = re.compile(
+    r'(?:^|[^\w]|[0-9_])(?:hubungi|kabarin|kabari|tag|telepon|telpon|tanya|bernama|atas nama|'
+    r'konfirmasi ke|bilang ke|serahkan ke)[ \t]+$', re.I,
+)
+_INITIAL = re.compile(r'(?:^|\W)([^\W\d_]\.[ \t]+)$')
+_PERSON_SPEECH = re.compile(r'^[ \t]+(?:bilang|mengatakan|menjawab|membalas)\b', re.I | re.ASCII)
+_PERSON_ACTION = re.compile(
+    r'^[ \t]+yang[ \t]+(?:(?:akan|bisa|mau|sedang|lagi)[ \t]+)?'
+    r'(?:bantu|membantu|urus|mengurus|cek|mengecek|kabari|follow[ \t]+up)\b', re.I | re.ASCII,
+)
+_PLACE_CUE = re.compile(r'(?:^|[^\w]|[0-9_])(?:di|ke|dari|menuju|via)[ \t]+$', re.I)
+_LOCATION_SUFFIX = re.compile(r'^[ \t]+(?:office|hub|cabang|kota|utara|selatan|barat|timur|tengah)\b', re.I | re.ASCII)
+_CODE_PREFIX = re.compile(r'^(?:id|ord|inv|ref|sku|trx|req|txn|ticket|go)[-??]', re.I)
+
+
+def _name_joiner(char: str) -> bool:
+    return char in "'?" or unicodedata.category(char) == 'Pd'
+
+
+def _extend_compound_name(text: str, start: int, end: int) -> tuple[int, int]:
+    left, right = start, end
+    if start > 1 and _name_joiner(text[start - 1]):
+        left -= 1
+        while left > 0 and text[left - 1].isalpha():
+            left -= 1
+        if start - left < 3:
+            left = start
+    if end + 1 < len(text) and _name_joiner(text[end]):
+        right += 1
+        while right < len(text) and text[right].isalpha():
+            right += 1
+        if right - end < 3:
+            right = end
+    if (left, right) == (start, end):
+        return start, end
+    joined = text[left:right]
+    if ((left > 0 and text[left - 1].isalnum()) or (right < len(text) and text[right].isalnum())
+            or joined.isupper() or _CODE_PREFIX.match(joined)):
+        return start, end
+    return left, right
+
+
 def names_from_spans(text: str, spans: Iterable[tuple[int, int, float]], min_score: float = 0.7) -> list[PiiMatch]:
     """The model's person spans (start, end, score; offsets into ``text``) as NAME matches: widened to whole words,
     without a leading title, and filtered. ``@lokal-id/ner`` in Node does the same, with the same test vectors."""
@@ -309,16 +361,28 @@ def names_from_spans(text: str, spans: Iterable[tuple[int, int, float]], min_sco
             text[end].isalpha() or (text[end] in "'’" and end + 1 < len(text) and text[end + 1].isalpha())
         ):
             end += 1
+        start, end = _extend_compound_name(text, start, end)
         # A rank, title, or form of address in front stays: "Kombes Pol. Ronni" masks the name, not the rank.
         while True:
             head = re.match(r"[A-Za-z]+\.?\s+", text[start:end])
             if not head or head.group(0).strip().rstrip('.').lower() not in _LEADING:
                 break
             start += head.end()
+        window_start = max(0, start - 32)
+        initial = _INITIAL.search(text[window_start:start])
+        if initial and _PERSON_CUE.search(text[window_start:window_start + initial.start(1)]):
+            start = window_start + initial.start(1)
         value = text[start:end]
         # A lower-case name counts in a sentence only: in a CSV header or a key=value it is a field name.
         in_place = _cased(value) or _in_prose(text, start, end)
-        if in_place and keep_name(value, score, min_score):
+        before = text[max(0, start - 32):start]
+        after = text[end:end + 48]
+        person_context = bool(
+            not _LOCATION_SUFFIX.match(after)
+            and (_PERSON_CUE.search(before) or (not _PLACE_CUE.search(before)
+                 and (_PERSON_ACTION.match(after) or _PERSON_SPEECH.match(after))))
+        )
+        if in_place and keep_name(value, score, min_score, person_context=person_context):
             out.append(PiiMatch('NAME', start, end, value, 'medium'))
     return out
 

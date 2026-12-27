@@ -239,3 +239,28 @@ def is_plausible_value(pii_type: PiiType, value: str, key: str) -> bool:
             # `"owner": "lokal-id"` is an account; "Siti", "siti aminah", or "sukirman" under `penerima` is a person.
             return False
     return True
+
+
+_TRANSCRIPT_ROLE_LINE = re.compile(
+    r'^[ \t]*(?:\[?\d{1,2}[:.]\d{2}(?::\d{2})?\]?[ \t]+)?'
+    r'(pelanggan|customer|pembeli|buyer|user|pengguna|agen|agent|admin|cs|support|assistant|asisten)[ \t]*:[ \t]*',
+    re.IGNORECASE | re.MULTILINE | re.ASCII,
+)
+_CUSTOMER_ROLE = frozenset({'pelanggan', 'customer', 'pembeli', 'buyer', 'user', 'pengguna'})
+
+
+def transcript_role_prefixes(text: str) -> dict[int, int]:
+    prefixes = {}
+    customer = agent = has_message = False
+    for role in _TRANSCRIPT_ROLE_LINE.finditer(text):
+        if role[1].lower() in _CUSTOMER_ROLE:
+            customer = True
+        else:
+            agent = True
+        prefixes[role.start()] = role.start() + role[0].rindex(':')
+        # Two short values can be a contact record. Require evidence of prose.
+        if not has_message:
+            end = text.find('\n', role.end())
+            message = text[role.end():None if end < 0 else end]
+            has_message = re.search(r'^[^\s]+(?:[ \t]+[^\s]+){3}', message) is not None
+    return prefixes if customer and agent and has_message else {}

@@ -681,6 +681,29 @@ function isPlausibleValue(type, value, key) {
   }
   return true;
 }
+var TRANSCRIPT_ROLE_LINE = /^[ \t]*(?:\[?\d{1,2}[:.]\d{2}(?::\d{2})?\]?[ \t]+)?(pelanggan|customer|pembeli|buyer|user|pengguna|agen|agent|admin|cs|support|assistant|asisten)[ \t]*:[ \t]*/gim;
+var CUSTOMER_ROLE = /^(?:pelanggan|customer|pembeli|buyer|user|pengguna)$/i;
+function transcriptRolePrefixes(text) {
+  const prefixes = /* @__PURE__ */ new Map();
+  let customer = false;
+  let agent = false;
+  let hasMessage = false;
+  for (const role of text.matchAll(TRANSCRIPT_ROLE_LINE)) {
+    if (CUSTOMER_ROLE.test(role[1]))
+      customer = true;
+    else
+      agent = true;
+    const colon = role.index + role[0].lastIndexOf(":");
+    prefixes.set(role.index, colon);
+    if (!hasMessage) {
+      const start = role.index + role[0].length;
+      const lineEnd = text.indexOf("\n", start);
+      const message = text.slice(start, lineEnd < 0 ? void 0 : lineEnd);
+      hasMessage = /^[^\s]+(?:[ \t]+[^\s]+){3}/.test(message);
+    }
+  }
+  return customer && agent && hasMessage ? prefixes : /* @__PURE__ */ new Map();
+}
 
 // packages/core/dist/samaran/detectors.js
 function before(text, index, window = 40) {
@@ -2238,6 +2261,7 @@ function closingQuote(text, start, end) {
 var MAX_VALUE = 1e3;
 function detectLabeledFields(text) {
   const out = [];
+  const roles = transcriptRolePrefixes(text);
   let lineStart = 0;
   let lineEnd = text.indexOf("\n");
   if (lineEnd === -1)
@@ -2250,6 +2274,12 @@ function detectLabeledFields(text) {
       lineEnd = text.indexOf("\n", lineStart);
       if (lineEnd === -1)
         lineEnd = text.length;
+    }
+    if (m[0].trim() === ":" && roles.get(lineStart) === m.index + m[0].indexOf(":")) {
+      const reply = text.slice(m.index + m[0].length, Math.min(lineEnd, m.index + m[0].length + 81)).trim();
+      const bareName = new RegExp("^(\\p{L}{2,})(?:[ \\t]+[\\p{L}'?-]{2,}){1,2}$", "u").exec(reply);
+      if (!bareName || !isKnownNamePart(bareName[1]))
+        continue;
     }
     const label = labelBefore(text, lineStart, m.index);
     if (!label)

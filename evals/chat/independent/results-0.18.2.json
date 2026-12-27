@@ -1,0 +1,2066 @@
+{
+  "model": "lokal-ner-base-v1",
+  "node": "v24.22.1",
+  "modelLoadMs": 659.4,
+  "peakRssMiB": 771,
+  "total": {
+    "rules": {
+      "cases": 314,
+      "labelledNames": 348,
+      "protectedNames": 22,
+      "nameBearingCases": 264,
+      "exposedCases": 262,
+      "noNameCases": 50,
+      "noNameCasesWithFalsePositive": 4,
+      "falsePositives": 38,
+      "spillMatches": 12,
+      "roundTripFailures": 0,
+      "examples": {
+        "falsePositive": [
+          {
+            "id": "threads-0-0",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-1",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-2",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-3",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kalau gagal"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kalau gagal"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kalau gagal"
+          }
+        ],
+        "missed": [
+          {
+            "id": "delivery-0-0",
+            "name": "mivanta rujasma",
+            "text": "min paketku kemaren diselipin ke pagar sama mivanta rujasma, minta bukti fotonya dong",
+            "masked": "min paketku kemaren diselipin ke pagar sama mivanta rujasma, minta bukti fotonya dong"
+          },
+          {
+            "id": "delivery-0-1",
+            "name": "Breyani Kuswita",
+            "text": "min paketku kemaren diselipin ke pagar sama Breyani Kuswita, minta bukti fotonya dong",
+            "masked": "min paketku kemaren diselipin ke pagar sama Breyani Kuswita, minta bukti fotonya dong"
+          },
+          {
+            "id": "delivery-0-2",
+            "name": "VASKINO",
+            "text": "min paketku kemaren diselipin ke pagar sama VASKINO, minta bukti fotonya dong",
+            "masked": "min paketku kemaren diselipin ke pagar sama VASKINO, minta bukti fotonya dong"
+          },
+          {
+            "id": "delivery-0-3",
+            "name": "qasmira nurevan",
+            "text": "min paketku kemaren diselipin ke pagar sama qasmira nurevan, minta bukti fotonya dong",
+            "masked": "min paketku kemaren diselipin ke pagar sama qasmira nurevan, minta bukti fotonya dong"
+          },
+          {
+            "id": "delivery-1-0",
+            "name": "derlani mangsera",
+            "text": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-1",
+            "name": "Orvanto Lidarma",
+            "text": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-2",
+            "name": "MERAVITA LASNURI",
+            "text": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-3",
+            "name": "nevrani",
+            "text": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-2-0",
+            "name": "wendario",
+            "text": "di resi tertulis delivered tp wendario masih nunggu di lobby dari jam 2",
+            "masked": "di resi tertulis delivered tp wendario masih nunggu di lobby dari jam 2"
+          },
+          {
+            "id": "delivery-2-1",
+            "name": "Alvarito Demasir",
+            "text": "di resi tertulis delivered tp Alvarito Demasir masih nunggu di lobby dari jam 2",
+            "masked": "di resi tertulis delivered tp Alvarito Demasir masih nunggu di lobby dari jam 2"
+          }
+        ],
+        "spill": [
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kemaren Tiravendi janji selesai sebelum"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kemaren FENRIK ARVANJAYA janji selesai"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kemaren nevrani janji selesai sebelum"
+          },
+          {
+            "id": "threads-1-3",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: kemaren nasvila kermanto janji selesai sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+            "value": "kemaren nasvila kermanto janji selesai"
+          },
+          {
+            "id": "threads-4-0",
+            "text": "Buyer: is order ready?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: pls ping Pervando for invoice copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+            "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+            "value": "pls ping Pervando for invoice"
+          },
+          {
+            "id": "threads-4-1",
+            "text": "Buyer: is order ready?\nAgent: masih dipacking, Norvian nunggu surat jalan\nBuyer: pls ping RASVANTO NURDEMA for invoice copy juga\nAgent: nanti Norvian update di thread ini, no need create ticket lagi",
+            "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, Norvian nunggu surat jalan\nBuyer: [NAME_2] invoice copy juga\nAgent: nanti Norvian update di thread ini, no need create ticket lagi",
+            "value": "pls ping RASVANTO NURDEMA for"
+          },
+          {
+            "id": "threads-4-2",
+            "text": "Buyer: is order ready?\nAgent: masih dipacking, LEVRISTA nunggu surat jalan\nBuyer: pls ping revanto for invoice copy juga\nAgent: nanti LEVRISTA update di thread ini, no need create ticket lagi",
+            "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, LEVRISTA nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti LEVRISTA update di thread ini, no need create ticket lagi",
+            "value": "pls ping revanto for invoice"
+          },
+          {
+            "id": "threads-4-3",
+            "text": "Buyer: is order ready?\nAgent: masih dipacking, revanto nunggu surat jalan\nBuyer: pls ping qesindra for invoice copy juga\nAgent: nanti revanto update di thread ini, no need create ticket lagi",
+            "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, revanto nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti revanto update di thread ini, no need create ticket lagi",
+            "value": "pls ping qesindra for invoice"
+          },
+          {
+            "id": "threads-5-0",
+            "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari darmavino velmisa belum kesimpan di histori\npelanggan: tadi Suryandri Levrana yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+            "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari darmavino velmisa belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+            "value": "tadi Suryandri Levrana"
+          },
+          {
+            "id": "threads-5-1",
+            "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari Silmira Zansari belum kesimpan di histori\npelanggan: tadi MIVANTA RUJASMA yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+            "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari Silmira Zansari belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+            "value": "tadi MIVANTA RUJASMA"
+          }
+        ]
+      },
+      "latencyMs": {
+        "p50": 0.187,
+        "p95": 0.441,
+        "max": 30.038
+      }
+    },
+    "withNer": {
+      "cases": 314,
+      "labelledNames": 348,
+      "protectedNames": 277,
+      "nameBearingCases": 264,
+      "exposedCases": 68,
+      "noNameCases": 50,
+      "noNameCasesWithFalsePositive": 5,
+      "falsePositives": 39,
+      "spillMatches": 17,
+      "roundTripFailures": 0,
+      "examples": {
+        "falsePositive": [
+          {
+            "id": "threads-0-0",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-1",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-2",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-0-3",
+            "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+            "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+            "value": "pesanan ORD-QZ"
+          },
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kalau gagal"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kalau gagal"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "refund"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kalau gagal"
+          }
+        ],
+        "missed": [
+          {
+            "id": "delivery-1-0",
+            "name": "derlani mangsera",
+            "text": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-1",
+            "name": "Orvanto Lidarma",
+            "text": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-2",
+            "name": "MERAVITA LASNURI",
+            "text": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-1-3",
+            "name": "nevrani",
+            "text": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos",
+            "masked": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos"
+          },
+          {
+            "id": "delivery-3-1",
+            "name": "Kamriven",
+            "text": "motor yg dianter Kamriven bukan orderanku. bisa diambil lg ga?",
+            "masked": "motor yg dianter Kamriven bukan orderanku. bisa diambil lg ga?"
+          },
+          {
+            "id": "delivery-3-3",
+            "name": "zenvani harlita",
+            "text": "motor yg dianter zenvani harlita bukan orderanku. bisa diambil lg ga?",
+            "masked": "motor yg dianter zenvani harlita bukan orderanku. bisa diambil lg ga?"
+          },
+          {
+            "id": "delivery-5-2",
+            "name": "QESINDRA",
+            "text": "yang keluar gang tadi QESINDRA apa kurir lain? barangnya belum aku cek",
+            "masked": "yang keluar gang tadi QESINDRA apa kurir lain? barangnya belum aku cek"
+          },
+          {
+            "id": "delivery-6-2",
+            "name": "TIRAVENDI",
+            "text": "tracking stuck di transit, terakhir aku dm TIRAVENDI hari rabu",
+            "masked": "tracking stuck di transit, terakhir aku dm TIRAVENDI hari rabu"
+          },
+          {
+            "id": "delivery-11-2",
+            "name": "vaskino",
+            "text": "dusnya diserahin ke BREYANI KUSWITA trus dipindah vaskino ke gudang",
+            "masked": "dusnya diserahin ke [NAME_1] trus dipindah vaskino ke gudang"
+          },
+          {
+            "id": "delivery-12-0",
+            "name": "salvanta",
+            "text": "salah titik, salvanta pins itu di seberang jalan, bukan pintu belakang",
+            "masked": "salah titik, salvanta pins itu di seberang jalan, bukan pintu belakang"
+          }
+        ],
+        "spill": [
+          {
+            "id": "delivery-12-3",
+            "text": "salah titik, meravita lasnuri pins itu di seberang jalan, bukan pintu belakang",
+            "masked": "salah titik, [NAME_1] itu di seberang jalan, bukan pintu belakang",
+            "value": "meravita lasnuri pins"
+          },
+          {
+            "id": "refund-payment-8-0",
+            "text": "bukti dari nevrani sama punya Alvarito Demasir kebalik, tolong cek waktunya",
+            "masked": "bukti dari [NAME_1] sama punya [NAME_2], tolong cek waktunya",
+            "value": "Alvarito Demasir kebalik"
+          },
+          {
+            "id": "refund-payment-8-1",
+            "text": "bukti dari Hamriven sama punya VIRLIANA DESMARI kebalik, tolong cek waktunya",
+            "masked": "bukti dari Hamriven sama punya [NAME_1], tolong cek waktunya",
+            "value": "VIRLIANA DESMARI kebalik"
+          },
+          {
+            "id": "refund-payment-8-2",
+            "text": "bukti dari RUSVANTO sama punya serlina avandesa kebalik, tolong cek waktunya",
+            "masked": "bukti dari [NAME_1] sama punya [NAME_2], tolong cek waktunya",
+            "value": "serlina avandesa kebalik"
+          },
+          {
+            "id": "mixed-and-noisy-6-2",
+            "text": "RT urgent >> ping TIRAVENDI | order zelvani wrong item | owner busy",
+            "masked": "RT urgent >> ping [NAME_1] | order [NAME_2] item | owner busy",
+            "value": "zelvani wrong"
+          },
+          {
+            "id": "threads-1-0",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kemaren Tiravendi janji selesai sebelum"
+          },
+          {
+            "id": "threads-1-1",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kemaren FENRIK ARVANJAYA janji selesai"
+          },
+          {
+            "id": "threads-1-2",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kemaren nevrani janji selesai sebelum"
+          },
+          {
+            "id": "threads-1-3",
+            "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: kemaren nasvila kermanto janji selesai sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+            "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+            "value": "kemaren nasvila kermanto janji selesai"
+          },
+          {
+            "id": "threads-4-0",
+            "text": "Buyer: is order ready?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: pls ping Pervando for invoice copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+            "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, [NAME_2] nunggu surat jalan\nBuyer: [NAME_3] copy juga\nAgent: nanti [NAME_2] update di thread ini, no need create ticket lagi",
+            "value": "pls ping Pervando for invoice"
+          }
+        ]
+      },
+      "latencyMs": {
+        "p50": 22.753,
+        "p95": 75.773,
+        "max": 120.229
+      }
+    }
+  },
+  "groups": {
+    "delivery": {
+      "rules": {
+        "cases": 56,
+        "labelledNames": 60,
+        "protectedNames": 0,
+        "nameBearingCases": 56,
+        "exposedCases": 56,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "delivery-0-0",
+              "name": "mivanta rujasma",
+              "text": "min paketku kemaren diselipin ke pagar sama mivanta rujasma, minta bukti fotonya dong",
+              "masked": "min paketku kemaren diselipin ke pagar sama mivanta rujasma, minta bukti fotonya dong"
+            },
+            {
+              "id": "delivery-0-1",
+              "name": "Breyani Kuswita",
+              "text": "min paketku kemaren diselipin ke pagar sama Breyani Kuswita, minta bukti fotonya dong",
+              "masked": "min paketku kemaren diselipin ke pagar sama Breyani Kuswita, minta bukti fotonya dong"
+            },
+            {
+              "id": "delivery-0-2",
+              "name": "VASKINO",
+              "text": "min paketku kemaren diselipin ke pagar sama VASKINO, minta bukti fotonya dong",
+              "masked": "min paketku kemaren diselipin ke pagar sama VASKINO, minta bukti fotonya dong"
+            },
+            {
+              "id": "delivery-0-3",
+              "name": "qasmira nurevan",
+              "text": "min paketku kemaren diselipin ke pagar sama qasmira nurevan, minta bukti fotonya dong",
+              "masked": "min paketku kemaren diselipin ke pagar sama qasmira nurevan, minta bukti fotonya dong"
+            },
+            {
+              "id": "delivery-1-0",
+              "name": "derlani mangsera",
+              "text": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-1",
+              "name": "Orvanto Lidarma",
+              "text": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-2",
+              "name": "MERAVITA LASNURI",
+              "text": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-3",
+              "name": "nevrani",
+              "text": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-2-0",
+              "name": "wendario",
+              "text": "di resi tertulis delivered tp wendario masih nunggu di lobby dari jam 2",
+              "masked": "di resi tertulis delivered tp wendario masih nunggu di lobby dari jam 2"
+            },
+            {
+              "id": "delivery-2-1",
+              "name": "Alvarito Demasir",
+              "text": "di resi tertulis delivered tp Alvarito Demasir masih nunggu di lobby dari jam 2",
+              "masked": "di resi tertulis delivered tp Alvarito Demasir masih nunggu di lobby dari jam 2"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.201,
+          "p95": 0.532,
+          "max": 30.038
+        }
+      },
+      "withNer": {
+        "cases": 56,
+        "labelledNames": 60,
+        "protectedNames": 47,
+        "nameBearingCases": 56,
+        "exposedCases": 13,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 1,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "delivery-1-0",
+              "name": "derlani mangsera",
+              "text": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. derlani mangsera taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-1",
+              "name": "Orvanto Lidarma",
+              "text": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. Orvanto Lidarma taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-2",
+              "name": "MERAVITA LASNURI",
+              "text": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. MERAVITA LASNURI taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-1-3",
+              "name": "nevrani",
+              "text": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos",
+              "masked": "baru nyampe komplek. nevrani taruh kardusnya di mana ya, aku lg di pos"
+            },
+            {
+              "id": "delivery-3-1",
+              "name": "Kamriven",
+              "text": "motor yg dianter Kamriven bukan orderanku. bisa diambil lg ga?",
+              "masked": "motor yg dianter Kamriven bukan orderanku. bisa diambil lg ga?"
+            },
+            {
+              "id": "delivery-3-3",
+              "name": "zenvani harlita",
+              "text": "motor yg dianter zenvani harlita bukan orderanku. bisa diambil lg ga?",
+              "masked": "motor yg dianter zenvani harlita bukan orderanku. bisa diambil lg ga?"
+            },
+            {
+              "id": "delivery-5-2",
+              "name": "QESINDRA",
+              "text": "yang keluar gang tadi QESINDRA apa kurir lain? barangnya belum aku cek",
+              "masked": "yang keluar gang tadi QESINDRA apa kurir lain? barangnya belum aku cek"
+            },
+            {
+              "id": "delivery-6-2",
+              "name": "TIRAVENDI",
+              "text": "tracking stuck di transit, terakhir aku dm TIRAVENDI hari rabu",
+              "masked": "tracking stuck di transit, terakhir aku dm TIRAVENDI hari rabu"
+            },
+            {
+              "id": "delivery-11-2",
+              "name": "vaskino",
+              "text": "dusnya diserahin ke BREYANI KUSWITA trus dipindah vaskino ke gudang",
+              "masked": "dusnya diserahin ke [NAME_1] trus dipindah vaskino ke gudang"
+            },
+            {
+              "id": "delivery-12-0",
+              "name": "salvanta",
+              "text": "salah titik, salvanta pins itu di seberang jalan, bukan pintu belakang",
+              "masked": "salah titik, salvanta pins itu di seberang jalan, bukan pintu belakang"
+            }
+          ],
+          "spill": [
+            {
+              "id": "delivery-12-3",
+              "text": "salah titik, meravita lasnuri pins itu di seberang jalan, bukan pintu belakang",
+              "masked": "salah titik, [NAME_1] itu di seberang jalan, bukan pintu belakang",
+              "value": "meravita lasnuri pins"
+            }
+          ]
+        },
+        "latencyMs": {
+          "p50": 26.674,
+          "p95": 41.065,
+          "max": 83.413
+        }
+      }
+    },
+    "refund-payment": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "refund-payment-0-0",
+              "name": "mivanta rujasma",
+              "text": "refund masuk ke walletnya mivanta rujasma sementara yg bayar kemaren aku",
+              "masked": "refund masuk ke walletnya mivanta rujasma sementara yg bayar kemaren aku"
+            },
+            {
+              "id": "refund-payment-0-1",
+              "name": "Breyani Kuswita",
+              "text": "refund masuk ke walletnya Breyani Kuswita sementara yg bayar kemaren aku",
+              "masked": "refund masuk ke walletnya Breyani Kuswita sementara yg bayar kemaren aku"
+            },
+            {
+              "id": "refund-payment-0-2",
+              "name": "VASKINO",
+              "text": "refund masuk ke walletnya VASKINO sementara yg bayar kemaren aku",
+              "masked": "refund masuk ke walletnya VASKINO sementara yg bayar kemaren aku"
+            },
+            {
+              "id": "refund-payment-0-3",
+              "name": "qasmira nurevan",
+              "text": "refund masuk ke walletnya qasmira nurevan sementara yg bayar kemaren aku",
+              "masked": "refund masuk ke walletnya qasmira nurevan sementara yg bayar kemaren aku"
+            },
+            {
+              "id": "refund-payment-1-0",
+              "name": "derlani mangsera",
+              "text": "di notifikasi bank masih pending. derlani mangsera udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. derlani mangsera udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-1-1",
+              "name": "Orvanto Lidarma",
+              "text": "di notifikasi bank masih pending. Orvanto Lidarma udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. Orvanto Lidarma udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-1-2",
+              "name": "MERAVITA LASNURI",
+              "text": "di notifikasi bank masih pending. MERAVITA LASNURI udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. MERAVITA LASNURI udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-1-3",
+              "name": "nevrani",
+              "text": "di notifikasi bank masih pending. nevrani udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. nevrani udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-2-0",
+              "name": "wendario",
+              "text": "butuh approval wendario dulu sebelum voucher yang lama dibatalin",
+              "masked": "butuh approval wendario dulu sebelum voucher yang lama dibatalin"
+            },
+            {
+              "id": "refund-payment-2-1",
+              "name": "Alvarito Demasir",
+              "text": "butuh approval Alvarito Demasir dulu sebelum voucher yang lama dibatalin",
+              "masked": "butuh approval Alvarito Demasir dulu sebelum voucher yang lama dibatalin"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.193,
+          "p95": 0.249,
+          "max": 0.461
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 37,
+        "nameBearingCases": 40,
+        "exposedCases": 7,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 3,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "refund-payment-1-0",
+              "name": "derlani mangsera",
+              "text": "di notifikasi bank masih pending. derlani mangsera udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. derlani mangsera udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-1-3",
+              "name": "nevrani",
+              "text": "di notifikasi bank masih pending. nevrani udah coba bayar kedua kali",
+              "masked": "di notifikasi bank masih pending. nevrani udah coba bayar kedua kali"
+            },
+            {
+              "id": "refund-payment-3-1",
+              "name": "Kamriven",
+              "text": "rekap pembayaran dari Kamriven beda sama angka di aplikasi",
+              "masked": "rekap pembayaran dari Kamriven beda sama angka di aplikasi"
+            },
+            {
+              "id": "refund-payment-3-3",
+              "name": "zenvani harlita",
+              "text": "rekap pembayaran dari zenvani harlita beda sama angka di aplikasi",
+              "masked": "rekap pembayaran dari zenvani harlita beda sama angka di aplikasi"
+            },
+            {
+              "id": "refund-payment-5-2",
+              "name": "QESINDRA",
+              "text": "bisa tolong relay ke QESINDRA invoice FE-26QX-77? tampilan PDF kosong",
+              "masked": "bisa tolong relay ke QESINDRA invoice FE-26QX-77? tampilan PDF kosong"
+            },
+            {
+              "id": "refund-payment-8-1",
+              "name": "Hamriven",
+              "text": "bukti dari Hamriven sama punya VIRLIANA DESMARI kebalik, tolong cek waktunya",
+              "masked": "bukti dari Hamriven sama punya [NAME_1], tolong cek waktunya"
+            },
+            {
+              "id": "refund-payment-8-3",
+              "name": "pervando",
+              "text": "bukti dari serlina avandesa sama punya pervando kebalik, tolong cek waktunya",
+              "masked": "bukti dari [NAME_1] sama punya pervando kebalik, tolong cek waktunya"
+            }
+          ],
+          "spill": [
+            {
+              "id": "refund-payment-8-0",
+              "text": "bukti dari nevrani sama punya Alvarito Demasir kebalik, tolong cek waktunya",
+              "masked": "bukti dari [NAME_1] sama punya [NAME_2], tolong cek waktunya",
+              "value": "Alvarito Demasir kebalik"
+            },
+            {
+              "id": "refund-payment-8-1",
+              "text": "bukti dari Hamriven sama punya VIRLIANA DESMARI kebalik, tolong cek waktunya",
+              "masked": "bukti dari Hamriven sama punya [NAME_1], tolong cek waktunya",
+              "value": "VIRLIANA DESMARI kebalik"
+            },
+            {
+              "id": "refund-payment-8-2",
+              "text": "bukti dari RUSVANTO sama punya serlina avandesa kebalik, tolong cek waktunya",
+              "masked": "bukti dari [NAME_1] sama punya [NAME_2], tolong cek waktunya",
+              "value": "serlina avandesa kebalik"
+            }
+          ]
+        },
+        "latencyMs": {
+          "p50": 24.139,
+          "p95": 38.531,
+          "max": 74.884
+        }
+      }
+    },
+    "account-support": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "account-support-0-0",
+              "name": "mivanta rujasma",
+              "text": "mivanta rujasma masih ga bisa masuk walau kode baru udh dikirim",
+              "masked": "mivanta rujasma masih ga bisa masuk walau kode baru udh dikirim"
+            },
+            {
+              "id": "account-support-0-1",
+              "name": "Breyani Kuswita",
+              "text": "Breyani Kuswita masih ga bisa masuk walau kode baru udh dikirim",
+              "masked": "Breyani Kuswita masih ga bisa masuk walau kode baru udh dikirim"
+            },
+            {
+              "id": "account-support-0-2",
+              "name": "VASKINO",
+              "text": "VASKINO masih ga bisa masuk walau kode baru udh dikirim",
+              "masked": "VASKINO masih ga bisa masuk walau kode baru udh dikirim"
+            },
+            {
+              "id": "account-support-0-3",
+              "name": "qasmira nurevan",
+              "text": "qasmira nurevan masih ga bisa masuk walau kode baru udh dikirim",
+              "masked": "qasmira nurevan masih ga bisa masuk walau kode baru udh dikirim"
+            },
+            {
+              "id": "account-support-1-0",
+              "name": "derlani mangsera",
+              "text": "aku biasanya masuk bareng derlani mangsera pas shift sore, sekarang aplikasinya error",
+              "masked": "aku biasanya masuk bareng derlani mangsera pas shift sore, sekarang aplikasinya error"
+            },
+            {
+              "id": "account-support-1-1",
+              "name": "Orvanto Lidarma",
+              "text": "aku biasanya masuk bareng Orvanto Lidarma pas shift sore, sekarang aplikasinya error",
+              "masked": "aku biasanya masuk bareng Orvanto Lidarma pas shift sore, sekarang aplikasinya error"
+            },
+            {
+              "id": "account-support-1-2",
+              "name": "MERAVITA LASNURI",
+              "text": "aku biasanya masuk bareng MERAVITA LASNURI pas shift sore, sekarang aplikasinya error",
+              "masked": "aku biasanya masuk bareng MERAVITA LASNURI pas shift sore, sekarang aplikasinya error"
+            },
+            {
+              "id": "account-support-1-3",
+              "name": "nevrani",
+              "text": "aku biasanya masuk bareng nevrani pas shift sore, sekarang aplikasinya error",
+              "masked": "aku biasanya masuk bareng nevrani pas shift sore, sekarang aplikasinya error"
+            },
+            {
+              "id": "account-support-2-0",
+              "name": "wendario",
+              "text": "sudah coba private tab lalu lempar ke wendario, tetap muncul blank",
+              "masked": "sudah coba private tab lalu lempar ke wendario, tetap muncul blank"
+            },
+            {
+              "id": "account-support-2-1",
+              "name": "Alvarito Demasir",
+              "text": "sudah coba private tab lalu lempar ke Alvarito Demasir, tetap muncul blank",
+              "masked": "sudah coba private tab lalu lempar ke Alvarito Demasir, tetap muncul blank"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.185,
+          "p95": 0.233,
+          "max": 0.441
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 37,
+        "nameBearingCases": 40,
+        "exposedCases": 7,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "account-support-2-0",
+              "name": "wendario",
+              "text": "sudah coba private tab lalu lempar ke wendario, tetap muncul blank",
+              "masked": "sudah coba private tab lalu lempar ke wendario, tetap muncul blank"
+            },
+            {
+              "id": "account-support-2-3",
+              "name": "tilmara gerwana",
+              "text": "sudah coba private tab lalu lempar ke tilmara gerwana, tetap muncul blank",
+              "masked": "sudah coba private tab lalu lempar ke tilmara [NAME_1], tetap muncul blank"
+            },
+            {
+              "id": "account-support-3-1",
+              "name": "Kamriven",
+              "text": "ticket diambil alih Kamriven semalem tp ga ada balasan di thread",
+              "masked": "ticket diambil alih Kamriven semalem tp ga ada balasan di thread"
+            },
+            {
+              "id": "account-support-5-2",
+              "name": "QESINDRA",
+              "text": "helpdesk nyuruh QESINDRA clear cache dua kali. menu pengaturan ilang",
+              "masked": "helpdesk nyuruh QESINDRA clear cache dua kali. menu pengaturan ilang"
+            },
+            {
+              "id": "account-support-6-2",
+              "name": "TIRAVENDI",
+              "text": "admin cek ulang, username di formnya TIRAVENDI masuk ke kolom billing",
+              "masked": "admin cek ulang, username di formnya TIRAVENDI masuk ke kolom billing"
+            },
+            {
+              "id": "account-support-8-0",
+              "name": "nevrani",
+              "text": "untuk sementara cuma nevrani bisa akses halaman transaksi",
+              "masked": "untuk sementara cuma nevrani bisa akses halaman transaksi"
+            },
+            {
+              "id": "account-support-8-1",
+              "name": "Hamriven",
+              "text": "untuk sementara cuma Hamriven bisa akses halaman transaksi",
+              "masked": "untuk sementara cuma Hamriven bisa akses halaman transaksi"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 21.272,
+          "p95": 25.632,
+          "max": 30.817
+        }
+      }
+    },
+    "mixed-and-noisy": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 48,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "mixed-and-noisy-0-0",
+              "name": "mivanta rujasma",
+              "text": "cc mivanta rujasma for pickup pls, today last chance sebelum case auto close",
+              "masked": "cc mivanta rujasma for pickup pls, today last chance sebelum case auto close"
+            },
+            {
+              "id": "mixed-and-noisy-0-1",
+              "name": "Breyani Kuswita",
+              "text": "cc Breyani Kuswita for pickup pls, today last chance sebelum case auto close",
+              "masked": "cc Breyani Kuswita for pickup pls, today last chance sebelum case auto close"
+            },
+            {
+              "id": "mixed-and-noisy-0-2",
+              "name": "VASKINO",
+              "text": "cc VASKINO for pickup pls, today last chance sebelum case auto close",
+              "masked": "cc VASKINO for pickup pls, today last chance sebelum case auto close"
+            },
+            {
+              "id": "mixed-and-noisy-0-3",
+              "name": "qasmira nurevan",
+              "text": "cc qasmira nurevan for pickup pls, today last chance sebelum case auto close",
+              "masked": "cc qasmira nurevan for pickup pls, today last chance sebelum case auto close"
+            },
+            {
+              "id": "mixed-and-noisy-1-0",
+              "name": "derlani mangsera",
+              "text": "assigned 2 derlani mangsera b4 lunch, now queue empty but no notif",
+              "masked": "assigned 2 derlani mangsera b4 lunch, now queue empty but no notif"
+            },
+            {
+              "id": "mixed-and-noisy-1-1",
+              "name": "Orvanto Lidarma",
+              "text": "assigned 2 Orvanto Lidarma b4 lunch, now queue empty but no notif",
+              "masked": "assigned 2 Orvanto Lidarma b4 lunch, now queue empty but no notif"
+            },
+            {
+              "id": "mixed-and-noisy-1-2",
+              "name": "MERAVITA LASNURI",
+              "text": "assigned 2 MERAVITA LASNURI b4 lunch, now queue empty but no notif",
+              "masked": "assigned 2 MERAVITA LASNURI b4 lunch, now queue empty but no notif"
+            },
+            {
+              "id": "mixed-and-noisy-1-3",
+              "name": "nevrani",
+              "text": "assigned 2 nevrani b4 lunch, now queue empty but no notif",
+              "masked": "assigned 2 nevrani b4 lunch, now queue empty but no notif"
+            },
+            {
+              "id": "mixed-and-noisy-2-0",
+              "name": "wendario",
+              "text": "bntu fnya wendario dlu!!! dia lg shift sore nih 🙏",
+              "masked": "bntu fnya wendario dlu!!! dia lg shift sore nih 🙏"
+            },
+            {
+              "id": "mixed-and-noisy-2-1",
+              "name": "Alvarito Demasir",
+              "text": "bntu fnya Alvarito Demasir dlu!!! dia lg shift sore nih 🙏",
+              "masked": "bntu fnya Alvarito Demasir dlu!!! dia lg shift sore nih 🙏"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.18,
+          "p95": 0.396,
+          "max": 8.146
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 48,
+        "protectedNames": 39,
+        "nameBearingCases": 40,
+        "exposedCases": 9,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 1,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "mixed-and-noisy-3-1",
+              "name": "Kamriven",
+              "text": "tx rejected / escalated to Kamriven; retry once after 18.00",
+              "masked": "tx rejected / escalated to Kamriven; retry once after 18.00"
+            },
+            {
+              "id": "mixed-and-noisy-5-0",
+              "name": "darmavino velmisa",
+              "text": "mksd ak bkn cancel. darmavino velmisa req gnti alamat, yg lain biar ttp",
+              "masked": "mksd ak bkn cancel. darmavino velmisa req gnti alamat, yg lain biar ttp"
+            },
+            {
+              "id": "mixed-and-noisy-5-2",
+              "name": "QESINDRA",
+              "text": "mksd ak bkn cancel. QESINDRA req gnti alamat, yg lain biar ttp",
+              "masked": "mksd ak bkn cancel. QESINDRA req gnti alamat, yg lain biar ttp"
+            },
+            {
+              "id": "mixed-and-noisy-5-3",
+              "name": "salvanta",
+              "text": "mksd ak bkn cancel. salvanta req gnti alamat, yg lain biar ttp",
+              "masked": "mksd ak bkn cancel. salvanta req gnti alamat, yg lain biar ttp"
+            },
+            {
+              "id": "mixed-and-noisy-8-0",
+              "name": "nevrani",
+              "text": "customer said nevrani would reimburse but finance says masih pending",
+              "masked": "customer said nevrani would reimburse but finance says masih pending"
+            },
+            {
+              "id": "mixed-and-noisy-8-1",
+              "name": "Hamriven",
+              "text": "customer said Hamriven would reimburse but finance says masih pending",
+              "masked": "customer said Hamriven would reimburse but finance says masih pending"
+            },
+            {
+              "id": "mixed-and-noisy-8-2",
+              "name": "RUSVANTO",
+              "text": "customer said RUSVANTO would reimburse but finance says masih pending",
+              "masked": "customer said RUSVANTO would reimburse but finance says masih pending"
+            },
+            {
+              "id": "mixed-and-noisy-8-3",
+              "name": "serlina avandesa",
+              "text": "customer said serlina avandesa would reimburse but finance says masih pending",
+              "masked": "customer said serlina avandesa would reimburse but finance says masih pending"
+            },
+            {
+              "id": "mixed-and-noisy-9-0",
+              "name": "Kamriven",
+              "text": "btw tilmara gerwana udh ok-in. tp adminnya Kamriven blm respon",
+              "masked": "btw [NAME_1] udh ok-in. tp adminnya Kamriven blm respon"
+            }
+          ],
+          "spill": [
+            {
+              "id": "mixed-and-noisy-6-2",
+              "text": "RT urgent >> ping TIRAVENDI | order zelvani wrong item | owner busy",
+              "masked": "RT urgent >> ping [NAME_1] | order [NAME_2] item | owner busy",
+              "value": "zelvani wrong"
+            }
+          ]
+        },
+        "latencyMs": {
+          "p50": 23.934,
+          "p95": 28.479,
+          "max": 29.116
+        }
+      }
+    },
+    "ambiguous-short": {
+      "rules": {
+        "cases": 32,
+        "labelledNames": 32,
+        "protectedNames": 0,
+        "nameBearingCases": 32,
+        "exposedCases": 32,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "ambiguous-short-0-0",
+              "name": "mega",
+              "text": "pagi ini mega yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini mega yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-0-1",
+              "name": "Palu",
+              "text": "pagi ini Palu yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini Palu yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-0-2",
+              "name": "FAJAR",
+              "text": "pagi ini FAJAR yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini FAJAR yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-0-3",
+              "name": "melati",
+              "text": "pagi ini melati yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini melati yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-1-0",
+              "name": "indah",
+              "text": "aku dapet chat dari indah soal warna yang ada di stok",
+              "masked": "aku dapet chat dari indah soal warna yang ada di stok"
+            },
+            {
+              "id": "ambiguous-short-1-1",
+              "name": "Intan",
+              "text": "aku dapet chat dari Intan soal warna yang ada di stok",
+              "masked": "aku dapet chat dari Intan soal warna yang ada di stok"
+            },
+            {
+              "id": "ambiguous-short-1-2",
+              "name": "SARI",
+              "text": "aku dapet chat dari SARI soal warna yang ada di stok",
+              "masked": "aku dapet chat dari SARI soal warna yang ada di stok"
+            },
+            {
+              "id": "ambiguous-short-1-3",
+              "name": "dewi",
+              "text": "aku dapet chat dari dewi soal warna yang ada di stok",
+              "masked": "aku dapet chat dari dewi soal warna yang ada di stok"
+            },
+            {
+              "id": "ambiguous-short-2-0",
+              "name": "ayu",
+              "text": "ayu belum transfer buat pesanan yang dibawa tadi",
+              "masked": "ayu belum transfer buat pesanan yang dibawa tadi"
+            },
+            {
+              "id": "ambiguous-short-2-1",
+              "name": "Bulan",
+              "text": "Bulan belum transfer buat pesanan yang dibawa tadi",
+              "masked": "Bulan belum transfer buat pesanan yang dibawa tadi"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.165,
+          "p95": 0.195,
+          "max": 0.246
+        }
+      },
+      "withNer": {
+        "cases": 32,
+        "labelledNames": 32,
+        "protectedNames": 17,
+        "nameBearingCases": 32,
+        "exposedCases": 15,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "ambiguous-short-0-1",
+              "name": "Palu",
+              "text": "pagi ini Palu yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini Palu yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-0-2",
+              "name": "FAJAR",
+              "text": "pagi ini FAJAR yang beresin antreannya, nanti aku cek lagi",
+              "masked": "pagi ini FAJAR yang beresin antreannya, nanti aku cek lagi"
+            },
+            {
+              "id": "ambiguous-short-2-1",
+              "name": "Bulan",
+              "text": "Bulan belum transfer buat pesanan yang dibawa tadi",
+              "masked": "Bulan belum transfer buat pesanan yang dibawa tadi"
+            },
+            {
+              "id": "ambiguous-short-3-1",
+              "name": "Mega",
+              "text": "kantor cabang sempat minta Mega kirim foto ulang",
+              "masked": "kantor cabang sempat minta Mega kirim foto ulang"
+            },
+            {
+              "id": "ambiguous-short-3-2",
+              "name": "PALU",
+              "text": "kantor cabang sempat minta PALU kirim foto ulang",
+              "masked": "kantor cabang sempat minta PALU kirim foto ulang"
+            },
+            {
+              "id": "ambiguous-short-4-1",
+              "name": "Indah",
+              "text": "yang pegang nota kuning itu Indah, kamu ada kontaknya?",
+              "masked": "yang pegang nota kuning itu Indah, kamu ada kontaknya?"
+            },
+            {
+              "id": "ambiguous-short-5-2",
+              "name": "BULAN",
+              "text": "bisa tag BULAN di sini aja? buat dua kardus salah ukuran",
+              "masked": "bisa tag BULAN di sini aja? buat dua kardus salah ukuran"
+            },
+            {
+              "id": "ambiguous-short-6-0",
+              "name": "fajar",
+              "text": "setelah fajar update, posisi barangnya malah hilang dari tracking",
+              "masked": "setelah fajar update, posisi barangnya malah hilang dari tracking"
+            },
+            {
+              "id": "ambiguous-short-6-1",
+              "name": "Melati",
+              "text": "setelah Melati update, posisi barangnya malah hilang dari tracking",
+              "masked": "setelah Melati update, posisi barangnya malah hilang dari tracking"
+            },
+            {
+              "id": "ambiguous-short-6-2",
+              "name": "MEGA",
+              "text": "setelah MEGA update, posisi barangnya malah hilang dari tracking",
+              "masked": "setelah MEGA update, posisi barangnya malah hilang dari tracking"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 17.344,
+          "p95": 19.636,
+          "max": 19.903
+        }
+      }
+    },
+    "punctuated-names": {
+      "rules": {
+        "cases": 24,
+        "labelledNames": 28,
+        "protectedNames": 2,
+        "nameBearingCases": 24,
+        "exposedCases": 22,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "punctuated-names-0-0",
+              "name": "syevra-lin",
+              "text": "barusan dibilangin syevra-lin, pengiriman ikut gelombang terakhir",
+              "masked": "barusan dibilangin syevra-lin, pengiriman ikut gelombang terakhir"
+            },
+            {
+              "id": "punctuated-names-0-1",
+              "name": "Ñavira Kusmari",
+              "text": "barusan dibilangin Ñavira Kusmari, pengiriman ikut gelombang terakhir",
+              "masked": "barusan dibilangin Ñavira Kusmari, pengiriman ikut gelombang terakhir"
+            },
+            {
+              "id": "punctuated-names-0-2",
+              "name": "MEI-LAN ZHOU",
+              "text": "barusan dibilangin MEI-LAN ZHOU, pengiriman ikut gelombang terakhir",
+              "masked": "barusan dibilangin MEI-LAN ZHOU, pengiriman ikut gelombang terakhir"
+            },
+            {
+              "id": "punctuated-names-0-3",
+              "name": "narev d’lamir",
+              "text": "barusan dibilangin narev d’lamir, pengiriman ikut gelombang terakhir",
+              "masked": "barusan dibilangin narev d’lamir, pengiriman ikut gelombang terakhir"
+            },
+            {
+              "id": "punctuated-names-1-0",
+              "name": "sivarna binti lavreno",
+              "text": "coba konfirmasi lewat sivarna binti lavreno sebelum invoice kedua dikirim",
+              "masked": "coba konfirmasi lewat sivarna binti lavreno sebelum invoice kedua dikirim"
+            },
+            {
+              "id": "punctuated-names-1-1",
+              "name": "Darsvani A. Sermita",
+              "text": "coba konfirmasi lewat Darsvani A. Sermita sebelum invoice kedua dikirim",
+              "masked": "coba konfirmasi lewat Darsvani A. Sermita sebelum invoice kedua dikirim"
+            },
+            {
+              "id": "punctuated-names-1-3",
+              "name": "syevra-lin",
+              "text": "coba konfirmasi lewat syevra-lin sebelum invoice kedua dikirim",
+              "masked": "coba konfirmasi lewat syevra-lin sebelum invoice kedua dikirim"
+            },
+            {
+              "id": "punctuated-names-2-0",
+              "name": "mei-lan zhou",
+              "text": "dari mei-lan zhou katanya ada dua dus yang ketuker",
+              "masked": "dari mei-lan zhou katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-2-1",
+              "name": "Narev D’lamir",
+              "text": "dari Narev D’lamir katanya ada dua dus yang ketuker",
+              "masked": "dari Narev D’lamir katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-2-2",
+              "name": "FAYRÉNZA",
+              "text": "dari FAYRÉNZA katanya ada dua dus yang ketuker",
+              "masked": "dari FAYRÉNZA katanya ada dua dus yang ketuker"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.186,
+          "p95": 0.322,
+          "max": 0.447
+        }
+      },
+      "withNer": {
+        "cases": 24,
+        "labelledNames": 28,
+        "protectedNames": 13,
+        "nameBearingCases": 24,
+        "exposedCases": 12,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [
+            {
+              "id": "punctuated-names-0-2",
+              "name": "MEI-LAN ZHOU",
+              "text": "barusan dibilangin MEI-LAN ZHOU, pengiriman ikut gelombang terakhir",
+              "masked": "barusan dibilangin MEI-LAN ZHOU, pengiriman ikut gelombang terakhir"
+            },
+            {
+              "id": "punctuated-names-1-1",
+              "name": "Darsvani A. Sermita",
+              "text": "coba konfirmasi lewat Darsvani A. Sermita sebelum invoice kedua dikirim",
+              "masked": "coba konfirmasi lewat Darsvani A. Sermita sebelum invoice kedua dikirim"
+            },
+            {
+              "id": "punctuated-names-1-3",
+              "name": "syevra-lin",
+              "text": "coba konfirmasi lewat syevra-lin sebelum invoice kedua dikirim",
+              "masked": "coba konfirmasi lewat syevra-lin sebelum invoice kedua dikirim"
+            },
+            {
+              "id": "punctuated-names-2-0",
+              "name": "mei-lan zhou",
+              "text": "dari mei-lan zhou katanya ada dua dus yang ketuker",
+              "masked": "dari mei-lan zhou katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-2-1",
+              "name": "Narev D’lamir",
+              "text": "dari Narev D’lamir katanya ada dua dus yang ketuker",
+              "masked": "dari Narev D’lamir katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-2-2",
+              "name": "FAYRÉNZA",
+              "text": "dari FAYRÉNZA katanya ada dua dus yang ketuker",
+              "masked": "dari FAYRÉNZA katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-2-3",
+              "name": "sivarna binti lavreno",
+              "text": "dari sivarna binti lavreno katanya ada dua dus yang ketuker",
+              "masked": "dari [NAME_1] binti [NAME_2] katanya ada dua dus yang ketuker"
+            },
+            {
+              "id": "punctuated-names-3-1",
+              "name": "Syevra-lin",
+              "text": "yang nunggu di pintu A Syevra-lin atau DARSVANI A. SERMITA? besok diulang",
+              "masked": "yang nunggu di pintu A Syevra-lin atau DARSVANI A. [NAME_1]? besok diulang"
+            },
+            {
+              "id": "punctuated-names-3-1",
+              "name": "DARSVANI A. SERMITA",
+              "text": "yang nunggu di pintu A Syevra-lin atau DARSVANI A. SERMITA? besok diulang",
+              "masked": "yang nunggu di pintu A Syevra-lin atau DARSVANI A. [NAME_1]? besok diulang"
+            },
+            {
+              "id": "punctuated-names-3-2",
+              "name": "ÑAVIRA KUSMARI",
+              "text": "yang nunggu di pintu A ÑAVIRA KUSMARI atau mei-lan zhou? besok diulang",
+              "masked": "yang nunggu di pintu A ÑAVIRA KUSMARI atau mei-lan zhou? besok diulang"
+            }
+          ],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 20.379,
+          "p95": 27.458,
+          "max": 41.555
+        }
+      }
+    },
+    "threads": {
+      "rules": {
+        "cases": 32,
+        "labelledNames": 92,
+        "protectedNames": 20,
+        "nameBearingCases": 32,
+        "exposedCases": 32,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 32,
+        "spillMatches": 12,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [
+            {
+              "id": "threads-0-0",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-1",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-2",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-3",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kalau gagal"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kalau gagal"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kalau gagal"
+            }
+          ],
+          "missed": [
+            {
+              "id": "threads-0-0",
+              "name": "mivanta rujasma",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-0",
+              "name": "Qesindra",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-1",
+              "name": "Breyani Kuswita",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-1",
+              "name": "LERVINA HAIMORA",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-2",
+              "name": "VASKINO",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-2",
+              "name": "qasmira nurevan",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-3",
+              "name": "qasmira nurevan",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-0-3",
+              "name": "meravita lasnuri",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya"
+            },
+            {
+              "id": "threads-1-0",
+              "name": "derlani mangsera",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja"
+            },
+            {
+              "id": "threads-1-0",
+              "name": "derlani mangsera",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja"
+            }
+          ],
+          "spill": [
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kemaren Tiravendi janji selesai sebelum"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kemaren FENRIK ARVANJAYA janji selesai"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: [NAME_2] sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kemaren nevrani janji selesai sebelum"
+            },
+            {
+              "id": "threads-1-3",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: kemaren nasvila kermanto janji selesai sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: [NAME_2] sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: [NAME_3] minta tiket baru aja",
+              "value": "kemaren nasvila kermanto janji selesai"
+            },
+            {
+              "id": "threads-4-0",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: pls ping Pervando for invoice copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+              "value": "pls ping Pervando for invoice"
+            },
+            {
+              "id": "threads-4-1",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, Norvian nunggu surat jalan\nBuyer: pls ping RASVANTO NURDEMA for invoice copy juga\nAgent: nanti Norvian update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, Norvian nunggu surat jalan\nBuyer: [NAME_2] invoice copy juga\nAgent: nanti Norvian update di thread ini, no need create ticket lagi",
+              "value": "pls ping RASVANTO NURDEMA for"
+            },
+            {
+              "id": "threads-4-2",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, LEVRISTA nunggu surat jalan\nBuyer: pls ping revanto for invoice copy juga\nAgent: nanti LEVRISTA update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, LEVRISTA nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti LEVRISTA update di thread ini, no need create ticket lagi",
+              "value": "pls ping revanto for invoice"
+            },
+            {
+              "id": "threads-4-3",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, revanto nunggu surat jalan\nBuyer: pls ping qesindra for invoice copy juga\nAgent: nanti revanto update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, revanto nunggu surat jalan\nBuyer: [NAME_2] copy juga\nAgent: nanti revanto update di thread ini, no need create ticket lagi",
+              "value": "pls ping qesindra for invoice"
+            },
+            {
+              "id": "threads-5-0",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari darmavino velmisa belum kesimpan di histori\npelanggan: tadi Suryandri Levrana yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari darmavino velmisa belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "value": "tadi Suryandri Levrana"
+            },
+            {
+              "id": "threads-5-1",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari Silmira Zansari belum kesimpan di histori\npelanggan: tadi MIVANTA RUJASMA yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari Silmira Zansari belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "value": "tadi MIVANTA RUJASMA"
+            }
+          ]
+        },
+        "latencyMs": {
+          "p50": 0.31,
+          "p95": 0.85,
+          "max": 3.715
+        }
+      },
+      "withNer": {
+        "cases": 32,
+        "labelledNames": 92,
+        "protectedNames": 87,
+        "nameBearingCases": 32,
+        "exposedCases": 5,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 32,
+        "spillMatches": 12,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [
+            {
+              "id": "threads-0-0",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin mivanta rujasma\n08:39 pelanggan: mivanta rujasma lagi di gedung depan\n08:42 CS: nanti Qesindra jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-1",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin Breyani Kuswita\n08:39 pelanggan: Breyani Kuswita lagi di gedung depan\n08:42 CS: nanti LERVINA HAIMORA jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-2",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin VASKINO\n08:39 pelanggan: VASKINO lagi di gedung depan\n08:42 CS: nanti qasmira nurevan jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-0-3",
+              "text": "08:33 pelanggan: pesanan ORD-QZ6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin qasmira nurevan\n08:39 pelanggan: qasmira nurevan lagi di gedung depan\n08:42 CS: nanti meravita lasnuri jemput kardus di depan apotek, saya update resinya",
+              "masked": "08:33 pelanggan: [NAME_1]6 belum dateng\n08:37 CS: kurir di luar area, coba kabarin [NAME_2]\n08:39 pelanggan: [NAME_2] lagi di gedung depan\n08:42 CS: nanti [NAME_3] jemput kardus di depan apotek, saya update resinya",
+              "value": "pesanan ORD-QZ"
+            },
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kalau gagal"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kalau gagal"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "refund"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kalau gagal"
+            }
+          ],
+          "missed": [
+            {
+              "id": "threads-3-0",
+              "name": "virliana desmari",
+              "text": "CS: paket salah ukuran akan kami pickup\npelanggan: siang ga ada orang, titip ke virliana desmari lantai bawah\nCS: bisa minta Rusvanto bantu scan form pengembalian?\npelanggan: virliana desmari udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya",
+              "masked": "CS: paket salah ukuran akan kami pickup\npelanggan: [NAME_1], titip ke virliana desmari lantai bawah\nCS: bisa minta [NAME_2] bantu scan form pengembalian?\npelanggan: [NAME_3] udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya"
+            },
+            {
+              "id": "threads-3-1",
+              "name": "Kamriven",
+              "text": "CS: paket salah ukuran akan kami pickup\npelanggan: siang ga ada orang, titip ke Kamriven lantai bawah\nCS: bisa minta DANVITRA KORSENA bantu scan form pengembalian?\npelanggan: Kamriven udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya",
+              "masked": "CS: paket salah ukuran akan kami pickup\npelanggan: [NAME_1], titip ke Kamriven lantai bawah\nCS: bisa minta [NAME_2] bantu scan form pengembalian?\npelanggan: [NAME_3] udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya"
+            },
+            {
+              "id": "threads-3-2",
+              "name": "LAVRENDI",
+              "text": "CS: paket salah ukuran akan kami pickup\npelanggan: siang ga ada orang, titip ke LAVRENDI lantai bawah\nCS: bisa minta zenvani harlita bantu scan form pengembalian?\npelanggan: LAVRENDI udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya",
+              "masked": "CS: paket salah ukuran akan kami pickup\npelanggan: [NAME_1], titip ke LAVRENDI lantai bawah\nCS: bisa minta [NAME_2] bantu scan form pengembalian?\npelanggan: [NAME_3] udah kasih foto tapi blur semua\nCS: coba minta foto dari angle lain ya"
+            },
+            {
+              "id": "threads-5-2",
+              "name": "QESINDRA",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari QESINDRA belum kesimpan di histori\npelanggan: tadi salvanta yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari QESINDRA belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang"
+            },
+            {
+              "id": "threads-5-3",
+              "name": "salvanta",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari salvanta belum kesimpan di histori\npelanggan: tadi tiravendi yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari salvanta belum kesimpan di histori\npelanggan: [NAME_2] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang"
+            }
+          ],
+          "spill": [
+            {
+              "id": "threads-1-0",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: derlani mangsera dari finance sedang review ya\npelanggan: kemaren Tiravendi janji selesai sebelum sore\nCS: saya minta derlani mangsera cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kemaren Tiravendi janji selesai sebelum"
+            },
+            {
+              "id": "threads-1-1",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: Orvanto Lidarma dari finance sedang review ya\npelanggan: kemaren FENRIK ARVANJAYA janji selesai sebelum sore\nCS: saya minta Orvanto Lidarma cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kemaren FENRIK ARVANJAYA janji selesai"
+            },
+            {
+              "id": "threads-1-2",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: MERAVITA LASNURI dari finance sedang review ya\npelanggan: kemaren nevrani janji selesai sebelum sore\nCS: saya minta MERAVITA LASNURI cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kemaren nevrani janji selesai sebelum"
+            },
+            {
+              "id": "threads-1-3",
+              "text": "pelanggan: refund ke saldo gagal lagi ☹️\nCS: nevrani dari finance sedang review ya\npelanggan: kemaren nasvila kermanto janji selesai sebelum sore\nCS: saya minta nevrani cek tombol pembatalannya\npelanggan: kalau gagal minta tiket baru aja",
+              "masked": "pelanggan: [NAME_1] ke saldo gagal lagi ☹️\nCS: [NAME_2] dari finance sedang review ya\npelanggan: [NAME_3] sebelum sore\nCS: saya minta [NAME_2] cek tombol pembatalannya\npelanggan: [NAME_4] minta tiket baru aja",
+              "value": "kemaren nasvila kermanto janji selesai"
+            },
+            {
+              "id": "threads-4-0",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, jelvara remastri nunggu surat jalan\nBuyer: pls ping Pervando for invoice copy juga\nAgent: nanti jelvara remastri update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, [NAME_2] nunggu surat jalan\nBuyer: [NAME_3] copy juga\nAgent: nanti [NAME_2] update di thread ini, no need create ticket lagi",
+              "value": "pls ping Pervando for invoice"
+            },
+            {
+              "id": "threads-4-1",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, Norvian nunggu surat jalan\nBuyer: pls ping RASVANTO NURDEMA for invoice copy juga\nAgent: nanti Norvian update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, [NAME_2] nunggu surat jalan\nBuyer: [NAME_3] invoice copy juga\nAgent: nanti [NAME_2] update di thread ini, no need create ticket lagi",
+              "value": "pls ping RASVANTO NURDEMA for"
+            },
+            {
+              "id": "threads-4-2",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, LEVRISTA nunggu surat jalan\nBuyer: pls ping revanto for invoice copy juga\nAgent: nanti LEVRISTA update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, [NAME_2] nunggu surat jalan\nBuyer: [NAME_3] copy juga\nAgent: nanti [NAME_2] update di thread ini, no need create ticket lagi",
+              "value": "pls ping revanto for invoice"
+            },
+            {
+              "id": "threads-4-3",
+              "text": "Buyer: is order ready?\nAgent: masih dipacking, revanto nunggu surat jalan\nBuyer: pls ping qesindra for invoice copy juga\nAgent: nanti revanto update di thread ini, no need create ticket lagi",
+              "masked": "Buyer: [NAME_1]?\nAgent: masih dipacking, [NAME_2] nunggu surat jalan\nBuyer: [NAME_3] copy juga\nAgent: nanti [NAME_2] update di thread ini, no need create ticket lagi",
+              "value": "pls ping qesindra for invoice"
+            },
+            {
+              "id": "threads-5-0",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari darmavino velmisa belum kesimpan di histori\npelanggan: tadi Suryandri Levrana yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari [NAME_2] belum kesimpan di histori\npelanggan: [NAME_3] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "value": "tadi Suryandri Levrana"
+            },
+            {
+              "id": "threads-5-1",
+              "text": "pelanggan: tiket lama kok auto close?\nCS: perubahan dari Silmira Zansari belum kesimpan di histori\npelanggan: tadi MIVANTA RUJASMA yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "masked": "pelanggan: [NAME_1] kok auto close?\nCS: perubahan dari [NAME_2] belum kesimpan di histori\npelanggan: [NAME_3] yang terima screenshot\nCS: oke aku sambungkan dua laporan biar bisa dicek ulang",
+              "value": "tadi MIVANTA RUJASMA"
+            }
+          ]
+        },
+        "latencyMs": {
+          "p50": 74.745,
+          "p95": 90.78,
+          "max": 96.158
+        }
+      }
+    },
+    "no-names-products": {
+      "rules": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.169,
+          "p95": 0.191,
+          "max": 0.191
+        }
+      },
+      "withNer": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 16.895,
+          "p95": 18.038,
+          "max": 18.038
+        }
+      }
+    },
+    "no-names-places-orgs": {
+      "rules": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.174,
+          "p95": 0.374,
+          "max": 0.374
+        }
+      },
+      "withNer": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 1,
+        "falsePositives": 1,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [
+            {
+              "id": "no-names-places-orgs-3",
+              "text": "pesanan dari PT Lembah Rona sudah ditandai terkirim",
+              "masked": "pesanan dari PT Lembah [NAME_1] sudah ditandai terkirim",
+              "value": "Rona"
+            }
+          ],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 16.373,
+          "p95": 20.552,
+          "max": 20.552
+        }
+      }
+    },
+    "no-names-ops": {
+      "rules": {
+        "cases": 20,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 20,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.177,
+          "p95": 0.235,
+          "max": 0.421
+        }
+      },
+      "withNer": {
+        "cases": 20,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 20,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 21.838,
+          "p95": 25.669,
+          "max": 27.071
+        }
+      }
+    },
+    "no-names-threads": {
+      "rules": {
+        "cases": 6,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 6,
+        "noNameCasesWithFalsePositive": 4,
+        "falsePositives": 6,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [
+            {
+              "id": "no-names-threads-0",
+              "text": "08:10 pelanggan: refund gagal lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: oke, saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "masked": "08:10 pelanggan: [NAME_1] lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: [NAME_2], saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "value": "refund gagal"
+            },
+            {
+              "id": "no-names-threads-0",
+              "text": "08:10 pelanggan: refund gagal lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: oke, saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "masked": "08:10 pelanggan: [NAME_1] lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: [NAME_2], saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "value": "oke"
+            },
+            {
+              "id": "no-names-threads-1",
+              "text": "buyer: wrong item received\nagent: upload photo of the label pls\nbuyer: scanner app doesn't work on this phone\nagent: screenshot kode booking aja",
+              "masked": "buyer: [NAME_1]\nagent: upload photo of the label pls\nbuyer: [NAME_2] this phone\nagent: screenshot kode booking aja",
+              "value": "wrong item received"
+            },
+            {
+              "id": "no-names-threads-1",
+              "text": "buyer: wrong item received\nagent: upload photo of the label pls\nbuyer: scanner app doesn't work on this phone\nagent: screenshot kode booking aja",
+              "masked": "buyer: [NAME_1]\nagent: upload photo of the label pls\nbuyer: [NAME_2] this phone\nagent: screenshot kode booking aja",
+              "value": "scanner app doesn't work on"
+            },
+            {
+              "id": "no-names-threads-2",
+              "text": "CS: pengiriman ke Palu tertunda karena penerbangan batal\npelanggan: jadi ambil di Terminal Utara bisa?\nCS: boleh kalau sudah dapat notifikasi masuk gudang",
+              "masked": "CS: pengiriman ke Palu tertunda karena penerbangan batal\npelanggan: [NAME_1] di Terminal Utara bisa?\nCS: boleh kalau sudah dapat notifikasi masuk gudang",
+              "value": "jadi ambil"
+            },
+            {
+              "id": "no-names-threads-5",
+              "text": "CS: produk varian Sari Lemon habis\npelanggan: tukar ke Fajar Jeruk kalau bisa\nCS: boleh, konfirmasi ukuran dan pilihan ongkir dulu",
+              "masked": "CS: produk varian Sari Lemon habis\npelanggan: [NAME_1] ke Fajar Jeruk kalau bisa\nCS: boleh, konfirmasi ukuran dan pilihan ongkir dulu",
+              "value": "tukar"
+            }
+          ],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 0.317,
+          "p95": 0.493,
+          "max": 0.493
+        }
+      },
+      "withNer": {
+        "cases": 6,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 6,
+        "noNameCasesWithFalsePositive": 4,
+        "falsePositives": 6,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "examples": {
+          "falsePositive": [
+            {
+              "id": "no-names-threads-0",
+              "text": "08:10 pelanggan: refund gagal lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: oke, saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "masked": "08:10 pelanggan: [NAME_1] lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: [NAME_2], saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "value": "refund gagal"
+            },
+            {
+              "id": "no-names-threads-0",
+              "text": "08:10 pelanggan: refund gagal lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: oke, saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "masked": "08:10 pelanggan: [NAME_1] lagi\n08:15 CS: pakai saldo toko dulu, sedang ada pemeliharaan\n08:20 pelanggan: [NAME_2], saldo lama masih bisa dipakai kan?\n08:25 CS: masih, cek di menu transaksi",
+              "value": "oke"
+            },
+            {
+              "id": "no-names-threads-1",
+              "text": "buyer: wrong item received\nagent: upload photo of the label pls\nbuyer: scanner app doesn't work on this phone\nagent: screenshot kode booking aja",
+              "masked": "buyer: [NAME_1]\nagent: upload photo of the label pls\nbuyer: [NAME_2] this phone\nagent: screenshot kode booking aja",
+              "value": "wrong item received"
+            },
+            {
+              "id": "no-names-threads-1",
+              "text": "buyer: wrong item received\nagent: upload photo of the label pls\nbuyer: scanner app doesn't work on this phone\nagent: screenshot kode booking aja",
+              "masked": "buyer: [NAME_1]\nagent: upload photo of the label pls\nbuyer: [NAME_2] this phone\nagent: screenshot kode booking aja",
+              "value": "scanner app doesn't work on"
+            },
+            {
+              "id": "no-names-threads-2",
+              "text": "CS: pengiriman ke Palu tertunda karena penerbangan batal\npelanggan: jadi ambil di Terminal Utara bisa?\nCS: boleh kalau sudah dapat notifikasi masuk gudang",
+              "masked": "CS: pengiriman ke Palu tertunda karena penerbangan batal\npelanggan: [NAME_1] di Terminal Utara bisa?\nCS: boleh kalau sudah dapat notifikasi masuk gudang",
+              "value": "jadi ambil"
+            },
+            {
+              "id": "no-names-threads-5",
+              "text": "CS: produk varian Sari Lemon habis\npelanggan: tukar ke Fajar Jeruk kalau bisa\nCS: boleh, konfirmasi ukuran dan pilihan ongkir dulu",
+              "masked": "CS: produk varian Sari Lemon habis\npelanggan: [NAME_1] ke Fajar Jeruk kalau bisa\nCS: boleh, konfirmasi ukuran dan pilihan ongkir dulu",
+              "value": "tukar"
+            }
+          ],
+          "missed": [],
+          "spill": []
+        },
+        "latencyMs": {
+          "p50": 66.725,
+          "p95": 120.229,
+          "max": 120.229
+        }
+      }
+    }
+  }
+}

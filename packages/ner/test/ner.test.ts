@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { Samaran } from '@lokal-id/core';
+import { namesFromSpans, nerChunks } from '@lokal-id/core/ner';
 import { WordPiece } from '../src/wordpiece.ts';
 import { MODEL, NerNames, aggregateWords, modelDir } from '../src/index.ts';
 
@@ -79,4 +80,30 @@ test('NerNames: nama tanpa label di chat', { skip: !existsSync(`${dir}/model.onn
   } finally {
     await ner.close();
   }
+});
+
+
+test('NER extends compound names and checks context for place homonyms', () => {
+  const found = (text: string, piece: string) => {
+    const start = text.indexOf(piece);
+    assert.ok(start >= 0);
+    return namesFromSpans(text, [{ start, end: start + piece.length, score: 0.98 }]).map((m) => m.value);
+  };
+  assert.deepEqual(found('coba kabarin syevra-mani besok', 'syevra'), ['syevra-mani']);
+  assert.deepEqual(found('coba kabarin navera-lamir besok', 'lamir'), ['navera-lamir']);
+  assert.deepEqual(found('aku sudah kontak navera d?lamir tadi', 'navera d'), ['navera d?lamir']);
+  assert.deepEqual(found('coba hubungi Palu untuk konfirmasi', 'Palu'), ['Palu']);
+  assert.deepEqual(found('paket dikirim ke Palu nanti', 'Palu'), []);
+  assert.deepEqual(found('Besok Palu yang akan bantu pengembalian.', 'Palu'), ['Palu']);
+  assert.deepEqual(found('paket dikirim ke Palu yang akan jadi tujuan berikutnya', 'Palu'), []);
+  const transcript = '[08:30] Pelanggan: Tolong cek pesanan saya sekarang.\nAgen: Siap saya cek.';
+  assert.deepEqual(nerChunks(transcript).map(([a, b]) => transcript.slice(a, b)), [
+    'Tolong cek pesanan saya sekarang.', 'Siap saya cek.',
+  ]);
+  assert.deepEqual(found('coba hubungi Palu office besok', 'Palu'), []);
+  assert.deepEqual(found('tolong konfirmasi ke Palu sebelum tiket ditutup', 'Palu'), ['Palu']);
+  assert.deepEqual(found('untuk lanjutnya, Palu bilang bisa bantu', 'Palu'), ['Palu']);
+  assert.deepEqual(found('tolong hubungi d. lervano besok', 'lervano'), ['d. lervano']);
+  assert.deepEqual(found('lihat poin d. Lervano besok', 'Lervano'), ['Lervano']);
+  assert.ok(!found('cek nomor ORD-QZ6 dulu ya', 'ORD').includes('ORD-QZ'));
 });

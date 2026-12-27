@@ -1,0 +1,333 @@
+{
+  "model": "lokal-ner-base-v1",
+  "node": "v24.22.1",
+  "modelLoadMs": 1377.3,
+  "peakRssMiB": 650,
+  "groups": {
+    "original-thread": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 16,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.867,
+          "p95": 95.806,
+          "max": 95.806
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 16,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 690.63,
+          "p95": 1596.9,
+          "max": 1596.9
+        }
+      }
+    },
+    "original-thread-no-labels": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 16,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.779,
+          "p95": 1.974,
+          "max": 1.974
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 16,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 725.453,
+          "p95": 1443.099,
+          "max": 1443.099
+        }
+      }
+    },
+    "original-turn": {
+      "rules": {
+        "cases": 125,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 125,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.311,
+          "p95": 0.679,
+          "max": 39.587
+        }
+      },
+      "withNer": {
+        "cases": 125,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 125,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 52.133,
+          "p95": 233.232,
+          "max": 406.772
+        }
+      }
+    },
+    "injected-full": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 0,
+        "nameBearingCases": 16,
+        "exposedCases": 16,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.991,
+          "p95": 1.505,
+          "max": 1.505
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 16,
+        "nameBearingCases": 16,
+        "exposedCases": 0,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 711.289,
+          "p95": 1570.65,
+          "max": 1570.65
+        }
+      }
+    },
+    "injected-full-turn": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 0,
+        "nameBearingCases": 16,
+        "exposedCases": 16,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.303,
+          "p95": 0.516,
+          "max": 0.516
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 16,
+        "nameBearingCases": 16,
+        "exposedCases": 0,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 45.395,
+          "p95": 172.853,
+          "max": 172.853
+        }
+      }
+    },
+    "injected-short": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 1,
+        "nameBearingCases": 16,
+        "exposedCases": 15,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.924,
+          "p95": 2.061,
+          "max": 2.061
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 10,
+        "nameBearingCases": 16,
+        "exposedCases": 6,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 746.146,
+          "p95": 1581.848,
+          "max": 1581.848
+        }
+      }
+    },
+    "injected-short-turn": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 1,
+        "nameBearingCases": 16,
+        "exposedCases": 15,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.363,
+          "p95": 0.803,
+          "max": 0.803
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 16,
+        "protectedNames": 10,
+        "nameBearingCases": 16,
+        "exposedCases": 6,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 43.191,
+          "p95": 288.732,
+          "max": 288.732
+        }
+      }
+    },
+    "injected-punctuated": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 32,
+        "protectedNames": 0,
+        "nameBearingCases": 16,
+        "exposedCases": 16,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 1.147,
+          "p95": 2.264,
+          "max": 2.264
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 32,
+        "protectedNames": 30,
+        "nameBearingCases": 16,
+        "exposedCases": 2,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 728.208,
+          "p95": 1654.503,
+          "max": 1654.503
+        }
+      }
+    },
+    "injected-punctuated-turn": {
+      "rules": {
+        "cases": 16,
+        "labelledNames": 32,
+        "protectedNames": 0,
+        "nameBearingCases": 16,
+        "exposedCases": 16,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.298,
+          "p95": 0.439,
+          "max": 0.439
+        }
+      },
+      "withNer": {
+        "cases": 16,
+        "labelledNames": 32,
+        "protectedNames": 30,
+        "nameBearingCases": 16,
+        "exposedCases": 2,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 60.954,
+          "p95": 136.111,
+          "max": 136.111
+        }
+      }
+    }
+  },
+  "variant": "local transcript and NER fix"
+}

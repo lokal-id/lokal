@@ -10,7 +10,7 @@
 
 import { districtNames } from './wilayah.ts';
 import { NOT_NAME, TITLE_WORDS } from './samaran/detectors.ts';
-import { fieldType } from './samaran/fields.ts';
+import { fieldType, transcriptRolePrefixes } from './samaran/fields.ts';
 import type { PiiMatch } from './samaran/types.ts';
 
 // Chat words, slang, and forms of address the model takes for names, most of all in lower-case chat.
@@ -122,10 +122,10 @@ function cased(value: string): boolean {
  * same score as a capitalized one. A name not written with capitals must score `minLowerScore`, as it has no capital
  * letter to back it, and must not be a chat word or an informal verb.
  */
-export function keepName(value: string, score: number, minScore = 0.7, minLowerScore = LOWER_MIN_SCORE): boolean {
+export function keepName(value: string, score: number, minScore = 0.7, minLowerScore = LOWER_MIN_SCORE, personContext = false): boolean {
   value = stripChars(value, ' .,:;\'"()');
   const words = value.split(SPACES).filter(Boolean);
-  if (score < minScore || !words.length || value.replace(/[^A-Za-z]/g, '').length < 3) return false;
+  if (score < minScore || !words.length || (value.match(/\p{L}/gu)?.length ?? 0) < 3) return false;
   if (!cased(value) && score < minLowerScore) return false;
   // "NIK", "SD"; but a name the model is sure of may be initials, as news writes public figures ("SBY").
   if (words.length === 1 && isAllUpper(value) && value.length <= 4 && score < 0.9) return false;
@@ -140,7 +140,7 @@ export function keepName(value: string, score: number, minScore = 0.7, minLowerS
     return false;
   }
   if (fieldType(low.join('_')) !== undefined) return false; // a column name
-  return !placeNames().has(low.join(' '));
+  return personContext || !placeNames().has(low.join(' '));
 }
 
 /**
@@ -165,13 +165,21 @@ function inProse(text: string, start: number, end: number): boolean {
  */
 export function nerChunks(text: string): Array<[number, number]> {
   const out: Array<[number, number]> = [];
+  const roles = transcriptRolePrefixes(text);
   for (const line of text.matchAll(/[^\n]+/g)) {
     if (!pyStrip(line[0])) continue;
     let start = line.index;
     const end = start + line[0].length;
+    const colon = roles.get(line.index);
+    if (colon !== undefined) {
+      start = colon + 1;
+      while (text[start] === ' ' || text[start] === '\t') start++;
+    }
+    if (start >= end) continue;
     let prev = start;
     for (const m of line[0].matchAll(SENTENCE_START)) {
       const at = line.index + m.index;
+      if (at < start) continue;
       if (at - start > CHUNK && prev > start) {
         out.push([start, prev]);
         start = prev;
@@ -194,6 +202,34 @@ export interface NerSpan {
   score: number;
 }
 
+const PERSON_CUE = /(?:^|[^\p{L}])(?:hubungi|kabarin|kabari|tag|telepon|telpon|tanya|bernama|atas nama|konfirmasi ke|bilang ke|serahkan ke)[ \t]+$/iu;
+const INITIAL = /(?:^|[^\p{L}\p{N}_])([\p{L}]\.[ \t]+)$/u;
+const PERSON_SPEECH = /^[ \t]+(?:bilang|mengatakan|menjawab|membalas)\b/i;
+const PERSON_ACTION = /^[ \t]+yang[ \t]+(?:(?:akan|bisa|mau|sedang|lagi)[ \t]+)?(?:bantu|membantu|urus|mengurus|cek|mengecek|kabari|follow[ \t]+up)\b/i;
+const PLACE_CUE = /(?:^|[^\p{L}])(?:di|ke|dari|menuju|via)[ \t]+$/iu;
+const LOCATION_SUFFIX = /^[ \t]+(?:office|hub|cabang|kota|utara|selatan|barat|timur|tengah)\b/i;
+const NAME_JOINER = /['?\p{Pd}]/u;
+const CODE_PREFIX = /^(?:id|ord|inv|ref|sku|trx|req|txn|ticket|go)[-??]/i;
+
+function extendCompoundName(text: string, start: number, end: number): [number, number] {
+  let left = start;
+  let right = end;
+  if (start > 1 && NAME_JOINER.test(text[start - 1]!)) {
+    left--;
+    while (left > 0 && isLetter(text[left - 1])) left--;
+    if (start - left < 3) left = start;
+  }
+  if (end + 1 < text.length && NAME_JOINER.test(text[end]!)) {
+    right++;
+    while (right < text.length && isLetter(text[right])) right++;
+    if (right - end < 3) right = end;
+  }
+  if (left === start && right === end) return [start, end];
+  const joined = text.slice(left, right);
+  if (isAlnum(text[left - 1]) || isAlnum(text[right]) || isAllUpper(joined) || CODE_PREFIX.test(joined)) return [start, end];
+  return [left, right];
+}
+
 /** The model's person spans, as NAME matches: widened to whole words, without a leading title, and filtered. */
 export function namesFromSpans(text: string, spans: readonly NerSpan[], minScore = 0.7): PiiMatch[] {
   const out: PiiMatch[] = [];
@@ -205,16 +241,25 @@ export function namesFromSpans(text: string, spans: readonly NerSpan[], minScore
     // It works on word pieces and can stop inside a word ("Gib" of a name): the whole word is the name.
     while (start > 0 && isLetter(text[start - 1])) start--;
     while (end < text.length && (isLetter(text[end]) || ("'’".includes(text[end]!) && isLetter(text[end + 1])))) end++;
+    [start, end] = extendCompoundName(text, start, end);
     // A rank, title, or form of address in front stays: "Kombes Pol. Ronni" masks the name, not the rank.
     for (;;) {
       const head = HEAD.exec(text.slice(start, end));
       if (!head || !LEADING.has(pyStrip(head[0]).replace(/\.$/, '').toLowerCase())) break;
       start += head[0].length;
     }
+    const initial = INITIAL.exec(text.slice(Math.max(0, start - 32), start))?.[1];
+    if (initial && PERSON_CUE.test(text.slice(Math.max(0, start - 32), start - initial.length))) {
+      start -= initial.length;
+    }
     const value = text.slice(start, end);
     // A lower-case name counts in a sentence only: in a CSV header or a key=value it is a field name.
     const inPlace = cased(value) || inProse(text, start, end);
-    if (inPlace && keepName(value, span.score, minScore)) {
+    const before = text.slice(Math.max(0, start - 32), start);
+    const after = text.slice(end, end + 48);
+    const personContext = !LOCATION_SUFFIX.test(after)
+      && (PERSON_CUE.test(before) || (!PLACE_CUE.test(before) && (PERSON_ACTION.test(after) || PERSON_SPEECH.test(after))));
+    if (inPlace && keepName(value, span.score, minScore, LOWER_MIN_SCORE, personContext)) {
       out.push({ type: 'NAME', start, end, value, confidence: 'medium' });
     }
   }

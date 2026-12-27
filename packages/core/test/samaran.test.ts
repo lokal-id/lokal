@@ -660,3 +660,20 @@ test('teks bermusuhan tetap linear: satu baris raksasa berisi label atau angka t
     assert.ok(Date.now() - started < 3000, `${unit}: ${Date.now() - started} ms`);
   }
 });
+
+
+test("transcript roles do not turn dialogue into names", () => {
+  const text = [
+    "[09:12] Pelanggan: Oh paketnya masih belum sampai.",
+    "[09:13] Agen: Akan saya cek status paketnya sekarang.",
+    "Customer: ORD-QZ6",
+    "Support: Terima kasih, ya.",
+    "Pelanggan: Nama pelanggan: Budi Santoso, NIK 3201011508950001",
+  ].join("\r\n");
+  const found = detectPii(text);
+  assert.deepEqual(found.filter((m) => m.type === "NAME").map((m) => m.value), ["Budi Santoso"]);
+  assert.ok(found.some((m) => m.type === "NIK"));
+  assert.equal(detectPii("Pelanggan: Budi Santoso", { types: ["NAME"] })[0]?.value, "Budi Santoso");
+  assert.equal(detectPii("Pelanggan: Budi Santoso\nAgen: Baik akan saya bantu mengecek.", { types: ["NAME"] })[0]?.value, "Budi Santoso");
+  assert.equal(detectPii(`{"customer":"Budi Santoso"}`, { types: ["NAME"] })[0]?.value, "Budi Santoso");
+});

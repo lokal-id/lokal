@@ -59,9 +59,16 @@ test('policy: .samaran.json is checked as strictly as the rules', () => {
   assert.equal(config.route?.model, 'llama3.2');
   assert.equal(config.vaultTtlMinutes, 30);
   // The Python library loads the same file.
-  const py = spawnSync('uv', ['run', '--project', path.resolve(import.meta.dirname, '../../../python'), 'python', '-c',
-    `from lokal.files import load_config; print(len(load_config(${JSON.stringify(dir)})[0]))`], { encoding: 'utf8' });
-  if (py.status !== null && !py.error) assert.equal(py.stdout.trim(), '1', py.stderr);
+  const py = spawnSync(process.env.LOKAL_TEST_PYTHON ?? 'python', ['-c',
+    `from lokal.files import load_config; import sys; print(len(load_config(sys.argv[1])[0]))`, dir], {
+    encoding: 'utf8',
+    env: { ...process.env, PYTHONPATH: path.resolve(import.meta.dirname, '../../../python/src') },
+  });
+  if (process.env.LOKAL_TEST_PYTHON || (py.error as NodeJS.ErrnoException | undefined)?.code !== 'ENOENT') {
+    assert.ifError(py.error);
+    assert.equal(py.status, 0, py.stderr);
+    assert.equal(py.stdout.trim(), '1');
+  }
   rmSync(dir, { recursive: true, force: true });
 });
 

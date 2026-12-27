@@ -25,7 +25,9 @@
     "zod": "4.6.7",
     "@remotion/renderer": {
       "ws": "8.23.1"
-    }
+    },
+    "semver": "^7.8.6",
+    "postcss-selector-parser": "^7.1.8"
   },
   "scripts": {
     "studio": "remotion studio",

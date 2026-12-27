@@ -1,0 +1,441 @@
+{
+  "model": "lokal-ner-base-v1",
+  "node": "v24.22.1",
+  "modelLoadMs": 945.4,
+  "peakRssMiB": 773,
+  "total": {
+    "rules": {
+      "cases": 314,
+      "labelledNames": 348,
+      "protectedNames": 2,
+      "nameBearingCases": 264,
+      "exposedCases": 262,
+      "noNameCases": 50,
+      "noNameCasesWithFalsePositive": 0,
+      "falsePositives": 0,
+      "spillMatches": 0,
+      "roundTripFailures": 0,
+      "latencyMs": {
+        "p50": 0.218,
+        "p95": 0.419,
+        "max": 37.42
+      }
+    },
+    "withNer": {
+      "cases": 314,
+      "labelledNames": 348,
+      "protectedNames": 276,
+      "nameBearingCases": 264,
+      "exposedCases": 68,
+      "noNameCases": 50,
+      "noNameCasesWithFalsePositive": 3,
+      "falsePositives": 7,
+      "spillMatches": 5,
+      "roundTripFailures": 0,
+      "latencyMs": {
+        "p50": 32.821,
+        "p95": 86.86,
+        "max": 119.219
+      }
+    }
+  },
+  "groups": {
+    "delivery": {
+      "rules": {
+        "cases": 56,
+        "labelledNames": 60,
+        "protectedNames": 0,
+        "nameBearingCases": 56,
+        "exposedCases": 56,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.233,
+          "p95": 0.707,
+          "max": 37.42
+        }
+      },
+      "withNer": {
+        "cases": 56,
+        "labelledNames": 60,
+        "protectedNames": 47,
+        "nameBearingCases": 56,
+        "exposedCases": 13,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 1,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 37.9,
+          "p95": 49.726,
+          "max": 110.318
+        }
+      }
+    },
+    "refund-payment": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.201,
+          "p95": 0.323,
+          "max": 0.402
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 37,
+        "nameBearingCases": 40,
+        "exposedCases": 7,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 3,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 31.763,
+          "p95": 37.976,
+          "max": 42.847
+        }
+      }
+    },
+    "account-support": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.177,
+          "p95": 0.306,
+          "max": 0.416
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 44,
+        "protectedNames": 37,
+        "nameBearingCases": 40,
+        "exposedCases": 7,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 27.512,
+          "p95": 35.007,
+          "max": 35.275
+        }
+      }
+    },
+    "mixed-and-noisy": {
+      "rules": {
+        "cases": 40,
+        "labelledNames": 48,
+        "protectedNames": 0,
+        "nameBearingCases": 40,
+        "exposedCases": 40,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.212,
+          "p95": 0.399,
+          "max": 10.236
+        }
+      },
+      "withNer": {
+        "cases": 40,
+        "labelledNames": 48,
+        "protectedNames": 39,
+        "nameBearingCases": 40,
+        "exposedCases": 9,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 1,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 37.495,
+          "p95": 44.252,
+          "max": 46.451
+        }
+      }
+    },
+    "ambiguous-short": {
+      "rules": {
+        "cases": 32,
+        "labelledNames": 32,
+        "protectedNames": 0,
+        "nameBearingCases": 32,
+        "exposedCases": 32,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.207,
+          "p95": 0.348,
+          "max": 0.517
+        }
+      },
+      "withNer": {
+        "cases": 32,
+        "labelledNames": 32,
+        "protectedNames": 17,
+        "nameBearingCases": 32,
+        "exposedCases": 15,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 23.646,
+          "p95": 33.675,
+          "max": 34.737
+        }
+      }
+    },
+    "punctuated-names": {
+      "rules": {
+        "cases": 24,
+        "labelledNames": 28,
+        "protectedNames": 2,
+        "nameBearingCases": 24,
+        "exposedCases": 22,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.193,
+          "p95": 0.328,
+          "max": 0.354
+        }
+      },
+      "withNer": {
+        "cases": 24,
+        "labelledNames": 28,
+        "protectedNames": 13,
+        "nameBearingCases": 24,
+        "exposedCases": 12,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 26.691,
+          "p95": 43.282,
+          "max": 43.977
+        }
+      }
+    },
+    "threads": {
+      "rules": {
+        "cases": 32,
+        "labelledNames": 92,
+        "protectedNames": 0,
+        "nameBearingCases": 32,
+        "exposedCases": 32,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.294,
+          "p95": 1.033,
+          "max": 1.524
+        }
+      },
+      "withNer": {
+        "cases": 32,
+        "labelledNames": 92,
+        "protectedNames": 86,
+        "nameBearingCases": 32,
+        "exposedCases": 5,
+        "noNameCases": 0,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 4,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 84.896,
+          "p95": 115.247,
+          "max": 119.219
+        }
+      }
+    },
+    "no-names-products": {
+      "rules": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.182,
+          "p95": 0.258,
+          "max": 0.258
+        }
+      },
+      "withNer": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 23.826,
+          "p95": 29.592,
+          "max": 29.592
+        }
+      }
+    },
+    "no-names-places-orgs": {
+      "rules": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.18,
+          "p95": 0.405,
+          "max": 0.405
+        }
+      },
+      "withNer": {
+        "cases": 12,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 12,
+        "noNameCasesWithFalsePositive": 1,
+        "falsePositives": 1,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 24.999,
+          "p95": 29.201,
+          "max": 29.201
+        }
+      }
+    },
+    "no-names-ops": {
+      "rules": {
+        "cases": 20,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 20,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.177,
+          "p95": 0.39,
+          "max": 0.419
+        }
+      },
+      "withNer": {
+        "cases": 20,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 20,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 24.255,
+          "p95": 34.588,
+          "max": 36.228
+        }
+      }
+    },
+    "no-names-threads": {
+      "rules": {
+        "cases": 6,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 6,
+        "noNameCasesWithFalsePositive": 0,
+        "falsePositives": 0,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 0.244,
+          "p95": 0.561,
+          "max": 0.561
+        }
+      },
+      "withNer": {
+        "cases": 6,
+        "labelledNames": 0,
+        "protectedNames": 0,
+        "nameBearingCases": 0,
+        "exposedCases": 0,
+        "noNameCases": 6,
+        "noNameCasesWithFalsePositive": 2,
+        "falsePositives": 2,
+        "spillMatches": 0,
+        "roundTripFailures": 0,
+        "latencyMs": {
+          "p50": 47.752,
+          "p95": 62.304,
+          "max": 62.304
+        }
+      }
+    }
+  },
+  "variant": "local transcript and NER fix"
+}

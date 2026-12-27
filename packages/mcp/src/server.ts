@@ -456,6 +456,8 @@ export function createServer(
       const skipped: Array<{ file: string; status: Exclude<ScanStatus, 'scanned'>; reason: string; dataBearing: boolean }> = [];
       let scanned = 0;
       let withPii = 0;
+      const useNer = config.ner && min_confidence === 'medium' && (!types || types.includes('NAME'));
+      let attemptedNer = false;
       let ignored = 0;
 
       for (const file of files) {
@@ -481,7 +483,8 @@ export function createServer(
         let fileHasPii = false;
         for (const part of parts(doc)) {
           // The model's names are of medium confidence: worth reading the text for only when those count.
-          const extra = min_confidence === 'high' || (types && !types.includes('NAME')) ? undefined : await namesIn(part.text);
+          if (useNer) attemptedNer = true;
+          const extra = useNer ? await namesIn(part.text) : undefined;
           const matches = detectConfigured(part.text, { types, minConfidence: min_confidence, extra }, config);
           if (matches.length) fileHasPii = true;
           for (const m of matches) {
@@ -513,6 +516,12 @@ export function createServer(
       const spesifik = totals.filter((t) => UU_PDP_CATEGORY[t as PiiType] === 'spesifik').length;
 
       return json({
+        ner: config.ner ? (ner.problem && attemptedNer
+          ? { status: 'unavailable', reason: ner.problem }
+          : attemptedNer
+            ? { status: 'applied' }
+            : { status: 'skipped', reason: !useNer ? 'NER requires medium confidence and NAME in the selected types.' : 'No readable text was scanned.' })
+          : undefined,
         filesScanned: scanned,
         filesWithPii: withPii,
         filesIgnored: ignored,

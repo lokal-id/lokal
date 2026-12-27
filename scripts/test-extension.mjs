@@ -43,9 +43,15 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>chat</titl
 <div id="drop" style="height:60px;border:1px dashed #999">drop</div>
 <script>
 window.uploads = [];
+window.uploadError = null;
 // Like a chat's attach button and drop zone: they read whatever files reach them.
 const take = async (files, via) => {
-  for (const f of files) window.uploads.push({ via, name: f.name, type: f.type, text: f.type.startsWith('image/') ? '(image)' : await f.text() });
+  const uploads = window.uploads;
+  try {
+    for (const f of [...files]) uploads.push({ via, name: f.name, type: f.type, text: f.type.startsWith('image/') ? '(image)' : await f.text() });
+  } catch (error) {
+    window.uploadError = error.name;
+  }
 };
 file.addEventListener('change', () => take(file.files, 'picker'));
 drop.addEventListener('dragover', (e) => e.preventDefault());
@@ -96,16 +102,27 @@ function cdp(url) {
     const p = pending.get(msg.id);
     if (!p) return;
     pending.delete(msg.id);
+    clearTimeout(p.timer);
     msg.error ? p.reject(new Error(msg.error.message)) : p.resolve(msg.result);
   });
   const ready = new Promise((resolve, reject) => {
-    ws.addEventListener('open', resolve);
-    ws.addEventListener('error', reject);
+    const timer = setTimeout(() => reject(new Error('Timed out opening the browser WebSocket')), 10_000);
+    ws.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
+    ws.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Browser WebSocket connection failed')); }, { once: true });
   });
   const send = (method, params = {}, sessionId) =>
     new Promise((resolve, reject) => {
-      pending.set(++id, { resolve, reject });
-      ws.send(JSON.stringify({ id, method, params, sessionId }));
+      if (ws.readyState !== WebSocket.OPEN) {
+        reject(new Error(`Browser disconnected before ${method}`));
+        return;
+      }
+      const requestId = ++id;
+      const timer = setTimeout(() => {
+        pending.delete(requestId);
+        reject(new Error(`Timed out waiting for browser command ${method}`));
+      }, 10_000);
+      pending.set(requestId, { resolve, reject, timer });
+      ws.send(JSON.stringify({ id: requestId, method, params, sessionId }));
     });
   const on = (method, fn) => listeners.set(method, [...(listeners.get(method) ?? []), fn]);
   return { ready, send, on, close: () => ws.close() };
@@ -155,7 +172,7 @@ let files;
 let failed = false;
 try {
   const version = await until(
-    () => fetch(`http://127.0.0.1:${port}/json/version`).then((r) => r.json()).catch(() => undefined),
+    () => fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(1000) }).then((r) => r.json()).catch(() => undefined),
     'the browser',
     20000,
   );
@@ -324,10 +341,19 @@ try {
   const pdf = path.join(files, 'surat-keterangan.pdf');
   copyFileSync(path.join(ROOT, 'packages/mcp/test/fixtures/surat-keterangan.pdf'), pdf);
   const fileInput = async () => (await page('Runtime.evaluate', { expression: 'document.querySelector("#file")' })).result.objectId;
-  const uploads = (n) => until(async () => {
-    const u = await evaluate('window.uploads');
-    return u.length >= n && u;
-  }, `${n} uploads`);
+  const uploads = async (n) => {
+    let received = [];
+    try {
+      return await until(async () => {
+        const { files, error } = await evaluate('({ files: window.uploads, error: window.uploadError })');
+        received = files.map((file) => file.name);
+        if (error) throw new Error(`reading the received files failed (${error})`);
+        return files.length >= n && files;
+      }, `${n} uploads`);
+    } catch (error) {
+      throw new Error(`${error.message}; received: ${received.join(', ') || 'none'}`);
+    }
+  };
 
   await check('files picked with the file input reach the site masked; other files unchanged', async () => {
     await evaluate('window.uploads = []');
@@ -470,6 +496,7 @@ ${doc}`);
   browser.kill();
   if (files) rmSync(files, { recursive: true, force: true });
   server.close();
+  server.closeAllConnections();
   await sleep(500);
   try {
     rmSync(profile, { recursive: true, force: true });

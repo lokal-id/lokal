@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from lokal.samaran import Samaran, detect_pii
-from lokal.samaran.ner import NerNames, keep_name
+from lokal.samaran.ner import NerNames, keep_name, ner_chunks
 
 
 def fake(spans: dict[str, float]) -> NerNames:
@@ -131,3 +131,34 @@ def test_a_name_cut_inside_a_word_is_masked_whole_and_ranks_in_front_stay() -> N
 def test_an_unknown_model_is_refused_before_anything_is_downloaded() -> None:
     with pytest.raises(ValueError, match="'gold'"):
         NerNames(model='besar')
+
+
+def test_transcript_roles_keep_people_and_identifiers_but_not_reply_text() -> None:
+    text = (
+        '[09:12] Pelanggan: Oh paketnya masih belum sampai.\r\n'
+        '[09:13] Agen: Akan saya cek status paketnya sekarang.\r\n'
+        'Customer: ORD-QZ6\r\nSupport: Terima kasih, ya.\r\n'
+        'Pelanggan: Nama pelanggan: Budi Santoso, NIK 3201011508950001'
+    )
+    hits = detect_pii(text)
+    assert [m.value for m in hits if m.type == 'NAME'] == ['Budi Santoso']
+    assert any(m.type == 'NIK' for m in hits)
+    assert detect_pii('Pelanggan: Budi Santoso', types=['NAME'])[0].value == 'Budi Santoso'
+    assert detect_pii('{"customer":"Budi Santoso"}', types=['NAME'])[0].value == 'Budi Santoso'
+
+
+def test_ner_compounds_and_contextual_place_names() -> None:
+    assert [m.value for m in fake({'syevra': .98})('aku kabarin syevra-mani nanti')] == ['syevra-mani']
+    assert [m.value for m in fake({'lamir': .98})('coba kabarin navera-lamir besok')] == ['navera-lamir']
+    assert [m.value for m in fake({'Palu': .98})('coba hubungi Palu untuk konfirmasi')] == ['Palu']
+    assert fake({'Palu': .98})('paket dikirim ke Palu nanti') == []
+    assert [m.value for m in fake({'Palu': .98})('Besok Palu yang akan bantu pengembalian.')] == ['Palu']
+    assert fake({'Palu': .98})('paket dikirim ke Palu yang akan jadi tujuan berikutnya') == []
+    transcript = '[08:30] Pelanggan: Tolong cek pesanan saya sekarang.\nAgen: Siap saya cek.'
+    assert [transcript[a:b] for a, b in ner_chunks(transcript)] == ['Tolong cek pesanan saya sekarang.', 'Siap saya cek.']
+    assert fake({'Palu': .98})('coba hubungi Palu office besok') == []
+    assert [m.value for m in fake({'Palu': .98})('tolong konfirmasi ke Palu sebelum tiket ditutup')] == ['Palu']
+    assert [m.value for m in fake({'Palu': .98})('untuk lanjutnya, Palu bilang bisa bantu')] == ['Palu']
+    assert [m.value for m in fake({'lervano': .98})('tolong hubungi d. lervano besok')] == ['d. lervano']
+    assert [m.value for m in fake({'Lervano': .98})('lihat poin d. Lervano besok')] == ['Lervano']
+    assert all(m.value != 'ORD-QZ' for m in fake({'ORD': .98})('cek nomor ORD-QZ6 dulu ya'))
